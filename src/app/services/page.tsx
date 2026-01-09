@@ -52,10 +52,10 @@ const services = [
     title: 'Regulatory & Compliance Services',
     description: 'The regulatory landscape in Africa can be complex. Our experts guide you through tax compliance, corporate governance, and industry-specific regulations to ensure your business operates with full integrity and avoids costly penalties.',
     benefits: [
-      'Mitigate risks of non-compliance.',
-      'Enhance your company\'s reputation and trustworthiness.',
-      'Stay ahead of changing regulations.',
-      'Build a strong foundation for investor confidence.'
+      'CAC Registration & Structuring',
+      'FIRS & State Tax Compliance',
+      'PENCOM & NSITF Compliance',
+      'Corporate Governance Support'
     ],
     forWhom: 'Businesses of all sizes operating in or expanding to Nigeria and other African markets, ensuring they meet all legal and statutory requirements.',
     image: PlaceHolderImages.find((img) => img.id === 'compliance'),
