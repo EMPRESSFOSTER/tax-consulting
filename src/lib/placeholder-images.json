@@ -15,8 +15,8 @@
     {
       "id": "financial-systems",
       "description": "Close-up of a screen showing complex financial graphs and data charts.",
-      "imageUrl": "https://images.unsplash.com/photo-1745509267699-1b1db256601e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBjaGFydHN8ZW58MHx8fHwxNzY3ODcwNjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "financial charts"
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY4NTk0MTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "financial dashboard"
     },
     {
       "id": "compliance",
@@ -110,7 +110,7 @@
     },
     {
       "id": "financial-charts",
-      "description": "A close-up of a laptop screen displaying financial charts and graphs.",
+      "description": "A close-up of a laptop screen displaying financial charts and graphs, held by a Black person.",
       "imageUrl": "https://images.unsplash.com/photo-1642543348745-03b1219c345b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBjaGFydHMlMjBsYXB0b3B8ZW58MHx8fHwxNzY4NTkyODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "financial charts"
     }
