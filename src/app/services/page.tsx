@@ -12,10 +12,11 @@ const services = [
     title: 'Accounting & Financial Management',
     description: 'We help you build a robust financial backbone for your business. From bookkeeping and accounting systems to financial reporting and strategic forecasting, we provide the tools and insights you need for informed decision-making and operational excellence.',
     benefits: [
-      'Gain full clarity on your financial health.',
-      'Make data-driven strategic decisions.',
-      'Improve cash flow management and profitability.',
-      'Establish scalable systems that grow with you.'
+      'Bookkeeping & Accounting Systems',
+      'Financial Reporting & Analysis',
+      'Internal Controls & Process Design',
+      'Payroll & Expense Management',
+      'Tax Compliance & Reporting Support'
     ],
     forWhom: 'Startups, SMEs, and established companies seeking to professionalize their financial operations and unlock efficiency.',
     image: PlaceHolderImages.find((img) => img.id === 'financial-systems'),
@@ -82,7 +83,7 @@ const ServiceSection = ({ service, reverse = false }: { service: typeof services
                     <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">{service.title}</h2>
                     <p className="text-lg text-muted-foreground">{service.description}</p>
                     <div className="pt-4">
-                        <h4 className="font-semibold text-lg mb-3">Key Benefits:</h4>
+                        <h4 className="font-semibold text-lg mb-3">Key Offerings:</h4>
                         <ul className="space-y-3">
                            {service.benefits.map((benefit, index) => (
                              <li key={index} className="flex items-start gap-3">
