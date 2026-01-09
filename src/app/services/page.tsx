@@ -65,10 +65,10 @@ const services = [
     title: 'Trade & Economic Development Consulting',
     description: 'We advise on trade policies, market access, and economic development strategies to help businesses and governments unlock new opportunities and foster sustainable growth in the African context.',
     benefits: [
-        'Navigate international trade complexities.',
-        'Access new markets and supply chains.',
-        'Contribute to and benefit from economic growth.',
-        'Foster public-private partnerships for development.'
+        'Nigeria–U.S. Trade Advisory',
+        'Subnational Export Strategy Support',
+        'Private Sector & Development Partnerships',
+        'Policy & Investment Advisory'
     ],
     forWhom: 'Corporations, governments, and developmental organizations looking to enhance trade, investment, and economic impact in Africa.',
     image: PlaceHolderImages.find((img) => img.id === 'growth'), // Re-using image
