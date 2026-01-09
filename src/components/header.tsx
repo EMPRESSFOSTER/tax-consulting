@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X, ChevronRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/logo';
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
 import React from 'react';
 
 const navLinks = [
@@ -43,7 +43,7 @@ const Header = () => {
                   <>
                     <NavigationMenuTrigger 
                       className={cn(
-                        'transition-colors hover:text-primary bg-transparent',
+                        'transition-colors hover:text-primary bg-transparent text-sm font-medium',
                         link.subLinks.some(sub => pathname.startsWith(sub.href)) ? 'text-primary' : 'text-muted-foreground'
                       )}
                     >
@@ -64,10 +64,10 @@ const Header = () => {
                   </>
                 ) : (
                   <Link href={link.href!} legacyBehavior passHref>
-                    <NavigationMenuLink className={cn(
-                      'transition-colors hover:text-primary px-4 py-2 rounded-md text-sm font-medium',
-                      pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-                    )}>
+                     <NavigationMenuLink className={cn(navigationMenuTriggerStyle(),'bg-transparent',
+                      pathname === link.href ? 'text-primary' : 'text-muted-foreground',
+                      'hover:text-primary'
+                      )}>
                       {link.label}
                     </NavigationMenuLink>
                   </Link>
