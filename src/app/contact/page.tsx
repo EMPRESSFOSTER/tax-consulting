@@ -28,7 +28,7 @@ export default function ContactPage() {
                      <div className="space-y-4">
                         <div className="flex items-center gap-4">
                             <Phone className="h-6 w-6 text-primary" />
-                            <span className="text-lg">+234 (0) 801 234 5678</span>
+                            <span className="text-lg">+234 706 065 7821</span>
                         </div>
                         <div className="flex items-center gap-4">
                             <Mail className="h-6 w-6 text-primary" />
