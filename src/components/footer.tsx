@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Linkedin, Twitter } from 'lucide-react';
 import { Logo } from '@/components/logo';
@@ -5,7 +6,9 @@ import { Logo } from '@/components/logo';
 const navLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/services', label: 'Services' },
-  { href: '/industries', label: 'Industries' },
+  { href: '/projects-and-impact', label: 'Projects & Impact' },
+  { href: '/events-and-trainings', label: 'Events & Trainings' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
 

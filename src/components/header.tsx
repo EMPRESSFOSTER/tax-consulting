@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -14,6 +15,8 @@ const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/projects-and-impact', label: 'Projects & Impact' },
   { href: '/about', label: 'About' },
+  { href: '/events-and-trainings', label: 'Events & Trainings' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
 

@@ -59,6 +59,42 @@
       "description": "A team of colleagues looking at a laptop screen together.",
       "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3Njc4NzIwNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "team collaboration"
+    },
+    {
+      "id": "impact-project-1",
+      "description": "Group of young African entrepreneurs in a coding workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1591115765320-91c6999a0a8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxZb3V0aCUyMEVtcGxveW1lbnQlMjBBZnJpY2F8ZW58MHx8fHwxNzY3OTg1NTk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "youth employment"
+    },
+    {
+      "id": "impact-project-2",
+      "description": "An NGO worker helping a community in a rural African village.",
+      "imageUrl": "https://images.unsplash.com/photo-1618498082410-b4aa22193b38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxOR08lMjBDYXBhY2l0eSUyMEJ1aWxkaW5nJTIwQWZyaWNhfGVufDB8fHx8MTc2Nzk4NTYyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "NGO capacity"
+    },
+    {
+      "id": "impact-project-3",
+      "description": "Busy marketplace in Africa, showcasing local trade and economy.",
+      "imageUrl": "https://images.unsplash.com/photo-1558814981-a59f81a7b45f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUcmFkZSUyMGFuZCUyMEludmVzdG1lbnQlMjBBZnJpY2F8ZW58MHx8fHwxNzY3OTg1NjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trade investment"
+    },
+    {
+      "id": "events-hero",
+      "description": "A speaker on stage at a large business conference.",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGNvbmZlcmVuY2V8ZW58MHx8fHwxNzY3OTg1Njg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business conference"
+    },
+    {
+      "id": "financial-literacy",
+      "description": "A teacher explaining something to a group of engaged students in a classroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBsaXRlcmFjeSUyMHdvcmtzaG9wfGVufDB8fHx8MTc2Nzk4NTcyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "financial literacy"
+    },
+    {
+      "id": "blog-hero",
+      "description": "A person writing in a notebook at a modern, clean desk with a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3cml0aW5nJTIwYmxvZ3xlbnwwfHx8fDE3Njc5ODU3NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing blog"
     }
   ]
 }
