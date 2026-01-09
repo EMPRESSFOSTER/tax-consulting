@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Award, Gem, Handshake, HeartHandshake, Map, ShieldCheck, Target } from 'lucide-react';
+import { Award, Gem, Handshake, HeartHandshake, Map, ShieldCheck, Target, User, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
 const aboutHeroImage = PlaceHolderImages.find((img) => img.id === 'about-hero');
 const aboutContentImage = PlaceHolderImages.find((img) => img.id === 'about');
+const founderImage = PlaceHolderImages.find((img) => img.id === 'founder');
 
 const coreValues = [
     {
@@ -137,6 +138,48 @@ export default function AboutPage() {
       </section>
 
       <section className="py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Meet Our Founder</h2>
+            <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
+              Sunbridge is led by a commitment to practical, experience-driven advisory.
+            </p>
+          </div>
+          <div className="max-w-4xl mx-auto bg-card rounded-lg shadow-xl p-8 grid md:grid-cols-3 gap-8 items-center">
+            <div className="md:col-span-1 flex flex-col items-center text-center">
+              {founderImage ? (
+                <Image
+                  src={founderImage.imageUrl}
+                  alt={founderImage.description}
+                  width={200}
+                  height={200}
+                  className="rounded-full"
+                  data-ai-hint={founderImage.imageHint}
+                />
+              ) : (
+                <div className="w-48 h-48 rounded-full bg-muted flex items-center justify-center">
+                  <User className="w-24 h-24 text-muted-foreground" />
+                </div>
+              )}
+              <h3 className="font-headline text-2xl font-bold mt-4">Daniel Chibuikem Anazia</h3>
+              <p className="text-muted-foreground font-medium">Founder &amp; Principal Advisor</p>
+              <Link href="#" target="_blank" rel="noopener noreferrer" className="mt-2 text-primary hover:underline">
+                  <Linkedin className="inline-block h-5 w-5" /> LinkedIn Profile
+              </Link>
+            </div>
+            <div className="md:col-span-2">
+              <p className="text-lg text-muted-foreground">
+                Daniel Chibuikem Anazia is a development practitioner, accountant, and business advisor working at the intersection of MSME growth, financial systems strengthening, and economic development. He brings hands-on experience supporting small and growing businesses to build sustainable business structures and scale responsibly.
+              </p>
+              <Button asChild size="lg" className="mt-6">
+                <Link href="/about/founder">Learn More About Daniel</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Why Choose Sunbridge?</h2>
