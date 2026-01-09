@@ -14,6 +14,13 @@ import React from 'react';
 const navLinks = [
   { href: '/', label: 'Home' },
   { 
+    label: 'About', 
+    subLinks: [
+      { href: '/about', label: 'About Us' },
+      { href: '/about/founder', label: 'Our Founder' }
+    ] 
+  },
+  { 
     label: 'Services', 
     subLinks: [
       { href: '/services', label: 'All Services' },
@@ -21,7 +28,7 @@ const navLinks = [
       { href: '/services/events-and-trainings', label: 'Events & Trainings' }
     ] 
   },
-  { href: '/about', label: 'About' },
+  { href: '/industries', label: 'Industries' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -32,7 +39,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
+      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <Logo />
 
         <NavigationMenu className="hidden md:flex">
@@ -44,7 +51,7 @@ const Header = () => {
                     <NavigationMenuTrigger 
                       className={cn(
                         'transition-colors hover:text-primary bg-transparent text-sm font-medium',
-                        link.subLinks.some(sub => pathname.startsWith(sub.href)) ? 'text-primary' : 'text-muted-foreground'
+                        link.subLinks.some(sub => pathname === sub.href) ? 'text-primary' : 'text-muted-foreground'
                       )}
                     >
                       {link.label}
@@ -63,18 +70,15 @@ const Header = () => {
                     </NavigationMenuContent>
                   </>
                 ) : (
-                  <NavigationMenuLink asChild>
-                    <Link
-                      href={link.href!}
-                      className={cn(navigationMenuTriggerStyle(), 'bg-transparent', {
+                  <Link href={link.href!} legacyBehavior passHref>
+                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent', {
                         'text-primary': pathname === link.href,
                         'text-muted-foreground': pathname !== link.href,
                         'hover:text-primary': true,
-                      })}
-                    >
+                      })}>
                       {link.label}
-                    </Link>
-                  </NavigationMenuLink>
+                    </NavigationMenuLink>
+                  </Link>
                 )}
               </NavigationMenuItem>
             ))}
@@ -93,7 +97,7 @@ const Header = () => {
                         <span className="sr-only">Open navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0">
+                <SheetContent side="left" className="p-0 w-[80vw]">
                     <div className="flex flex-col h-full">
                         <div className="flex items-center justify-between p-4 border-b">
                             <Logo />
@@ -107,15 +111,15 @@ const Header = () => {
                               <div key={link.label}>
                                 {link.subLinks ? (
                                   <div className="flex flex-col gap-2">
-                                     <span className="text-lg font-medium text-muted-foreground">{link.label}</span>
+                                     <span className="text-lg font-medium text-muted-foreground px-2 pt-2">{link.label}</span>
                                      {link.subLinks.map(subLink => (
                                        <Link
                                           key={subLink.href}
                                           href={subLink.href}
                                           onClick={() => setIsMobileMenuOpen(false)}
                                           className={cn(
-                                              'text-lg font-medium transition-colors hover:text-primary pl-4',
-                                              pathname === subLink.href ? 'text-primary' : 'text-muted-foreground'
+                                              'text-lg font-medium transition-colors hover:text-primary p-2 rounded-md',
+                                              pathname === subLink.href ? 'text-primary bg-secondary' : 'text-muted-foreground'
                                           )}
                                       >
                                           {subLink.label}
@@ -128,8 +132,8 @@ const Header = () => {
                                       href={link.href!}
                                       onClick={() => setIsMobileMenuOpen(false)}
                                       className={cn(
-                                          'text-lg font-medium transition-colors hover:text-primary',
-                                          pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                                          'text-lg font-medium transition-colors hover:text-primary p-2 rounded-md',
+                                          pathname === link.href ? 'text-primary bg-secondary' : 'text-muted-foreground'
                                       )}
                                   >
                                       {link.label}

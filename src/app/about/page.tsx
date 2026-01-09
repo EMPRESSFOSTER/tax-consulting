@@ -163,9 +163,11 @@ export default function AboutPage() {
               )}
               <h3 className="font-headline text-2xl font-bold mt-4">Daniel Chibuikem Anazia</h3>
               <p className="text-muted-foreground font-medium">Founder &amp; Principal Advisor</p>
-              <Link href="#" target="_blank" rel="noopener noreferrer" className="mt-2 text-primary hover:underline">
-                  <Linkedin className="inline-block h-5 w-5" /> LinkedIn Profile
-              </Link>
+              <Button asChild variant="link">
+                <Link href="#" target="_blank" rel="noopener noreferrer" className="mt-2 text-primary hover:underline">
+                    <Linkedin className="inline-block h-5 w-5 mr-2" /> LinkedIn Profile
+                </Link>
+              </Button>
             </div>
             <div className="md:col-span-2">
               <p className="text-lg text-muted-foreground">
