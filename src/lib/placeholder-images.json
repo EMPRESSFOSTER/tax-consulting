@@ -69,7 +69,7 @@
     {
       "id": "impact-project-2",
       "description": "An NGO worker helping a community in a rural African village.",
-      "imageUrl": "https://images.unsplash.com/photo-1618498082410-b4aa22193b38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxOR08lMjBDYXBhY2l0eSUyMEJ1aWxkaW5nJTIwQWZyaWNhfGVufDB8fHx8MTc2Nzk4NTYyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643297653753-2d3f459edc6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXBweSUyMGJsYWNrJTIwZG9jdG9yJTIwc2hvd2luZyUyMHRodW1icyUyMHVwfGVufDB8fHx8MTc2Nzk4NjgzNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "NGO capacity"
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "blog-hero",
       "description": "A person writing in a notebook at a modern, clean desk with a laptop.",
-      "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3cml0aW5nJTIwYmxvZ3xlbnwwfHx8fDE3Njc5ODU3NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3cml0aW5nJTIwYmxvZ3xlbnwwfHx8fDE3Njc5ODU3NDl8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "writing blog"
     },
     {
@@ -105,13 +105,13 @@
     {
       "id": "industries-hero",
       "description": "A vibrant and busy industrial port with cranes and shipping containers.",
-      "imageUrl": "https://images.unsplash.com/photo-1577968512269-450f381830b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXN5JTIwaW5kdXN0cmlhbCUyMHBvcnR8ZW58MHx8fHwxNzY4NTcyMDUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1577968512269-450f381830b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXN5JTIwaW5kdXN0cmlhbCUyMHBvcnR8ZW58MHx8fHwxNzY4NTcyMDUzfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "industrial port"
     },
     {
       "id": "financial-charts",
       "description": "A close-up of a laptop screen displaying financial charts and graphs, held by a Black person.",
-      "imageUrl": "https://images.unsplash.com/photo-1653378972336-103e1ea62721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8ZmluYW5jaWFsJTIwc3RhdGVtZW50c3xlbnwwfHx8fDE3Njc5ODY1Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1653378972336-103e1ea62721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8ZmluYW5jaWFsJTIwc3RhdGVtZW50c3xlbnwwfHx8fDE3Njc5ODY1Njd8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "financial charts"
     }
   ]
