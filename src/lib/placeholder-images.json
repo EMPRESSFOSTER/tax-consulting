@@ -2,15 +2,15 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "Modern office meeting with a diverse team collaborating around a table.",
-      "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvZmZpY2UlMjBtZWV0aW5nfGVufDB8fHx8MTc2NzkzOTQ2OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "office meeting"
+      "description": "A diverse team of Black professionals collaborating in a modern office meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1622675338573-3b160e206085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHByb2Zlc3Npb25hbHMlMjBtZWV0aW5nfGVufDB8fHx8MTc2ODU5MjQzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black professionals meeting"
     },
     {
       "id": "about",
-      "description": "A group of diverse business professionals in a discussion, representing a collaborative team.",
-      "imageUrl": "https://images.unsplash.com/photo-1527525443983-6e60c75fff46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaXZlcnNlJTIwdGVhbXxlbnwwfHx8fDE3Njc5MzgyMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "diverse team"
+      "description": "A group of smiling Black business professionals, representing a collaborative team.",
+      "imageUrl": "https://images.unsplash.com/photo-1628325852577-3c6c039b5a0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMGJ1c2luZXNzJTIwdGVhbXxlbnwwfHx8fDE3Njg1OTI0ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black business team"
     },
     {
       "id": "financial-systems",
@@ -20,14 +20,14 @@
     },
     {
       "id": "compliance",
-      "description": "A professional signing a formal document, symbolizing regulatory compliance and agreements.",
-      "imageUrl": "https://images.unsplash.com/photo-1603796846097-bee99e4a601f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaWduaW5nJTIwZG9jdW1lbnR8ZW58MHx8fHwxNzY3ODY2MDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A Black professional signing a formal document, symbolizing regulatory compliance and agreements.",
+      "imageUrl": "https://images.unsplash.com/photo-1613909204221-a39c4d90f209?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHBlcnNvbiUyMHNpZ25pbmclMjBkb2N1bWVudHxlbnwwfHx8fDE3Njg1OTI1NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "signing document"
     },
     {
       "id": "funding",
-      "description": "A firm handshake between two business people, signifying a successful funding deal.",
-      "imageUrl": "https://images.unsplash.com/photo-1758599543152-a73184816eba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoYW5kc2hha2UlMjBkZWFsfGVufDB8fHx8MTc2Nzg4OTE3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A firm handshake between two Black business people, signifying a successful funding deal.",
+      "imageUrl": "https://images.unsplash.com/photo-1623999909207-dc3b984a91a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHBlb3BsZSUyMGhhbmRzaGFrZSUyMGRlYWx8ZW58MHx8fHwxNzY4NTkyNTc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "handshake deal"
     },
     {
@@ -38,9 +38,9 @@
     },
     {
       "id": "contact",
-      "description": "A customer service representative with a headset on, smiling in a modern office.",
-      "imageUrl": "https://images.unsplash.com/photo-1537511446984-935f663eb1f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvZmZpY2UlMjBjYWxsfGVufDB8fHx8MTc2Nzk1ODcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "office call"
+      "description": "A Black customer service representative with a headset on, smiling in a modern office.",
+      "imageUrl": "https://images.unsplash.com/photo-1558222258-b35359e1c122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHx8fDE3Njg1OTI2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "customer service"
     },
     {
       "id": "services-hero",
@@ -56,8 +56,8 @@
     },
     {
       "id": "about-hero",
-      "description": "A team of colleagues looking at a laptop screen together.",
-      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3Njc4NzIwNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A team of Black colleagues looking at a laptop screen together in a bright office.",
+      "imageUrl": "https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHRlYW0lMjBjb2xsYWJvcmF0aW9ufGVufDB8fHx8MTc2ODU5MjY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "team collaboration"
     },
     {
@@ -86,8 +86,8 @@
     },
     {
       "id": "financial-literacy",
-      "description": "A teacher explaining something to a group of engaged students in a classroom.",
-      "imageUrl": "https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBsaXRlcmFjeSUyMHdvcmtzaG9wfGVufDB8fHx8MTc2Nzk4NTcyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A Black teacher explaining something to a group of engaged students in a classroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1542744095-291d1f67b221?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxibGFjayUyMHRlYWNoZXIlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzY4NTkyNzEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "financial literacy"
     },
     {
@@ -98,8 +98,8 @@
     },
     {
       "id": "founder",
-      "description": "Portrait of a confident and professional business person.",
-      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "description": "Portrait of a confident and professional Black business person.",
+      "imageUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHByb2Zlc3Npb25hbCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2ODU5Mjc2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional portrait"
     },
     {
@@ -107,6 +107,12 @@
       "description": "A vibrant and busy industrial port with cranes and shipping containers.",
       "imageUrl": "https://images.unsplash.com/photo-1577968512269-450f381830b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXN5JTIwaW5kdXN0cmlhbCUyMHBvcnR8ZW58MHx8fHwxNzY4NTcyMDUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "industrial port"
+    },
+    {
+      "id": "financial-charts",
+      "description": "A close-up of a laptop screen displaying financial charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1642543348745-03b1219c345b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBjaGFydHMlMjBsYXB0b3B8ZW58MHx8fHwxNzY4NTkyODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "financial charts"
     }
   ]
 }
