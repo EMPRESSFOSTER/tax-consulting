@@ -17,11 +17,11 @@ const navLinks = [
     label: 'Services', 
     subLinks: [
       { href: '/services', label: 'All Services' },
-      { href: '/services/projects-and-impact', label: 'Projects & Impact' }
+      { href: '/services/projects-and-impact', label: 'Projects & Impact' },
+      { href: '/services/events-and-trainings', label: 'Events & Trainings' }
     ] 
   },
   { href: '/about', label: 'About' },
-  { href: '/events-and-trainings', label: 'Events & Trainings' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -63,7 +63,7 @@ const Header = () => {
                     </NavigationMenuContent>
                   </>
                 ) : (
-                  <Link href={link.href!} legacyBehavior passHref>
+                  <Link href={link.href!} passHref>
                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(),'bg-transparent',
                       pathname === link.href ? 'text-primary' : 'text-muted-foreground',
                       'hover:text-primary'
