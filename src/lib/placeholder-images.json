@@ -21,7 +21,7 @@
     {
       "id": "compliance",
       "description": "A Black professional signing a formal document, symbolizing regulatory compliance and agreements.",
-      "imageUrl": "https://images.unsplash.com/photo-1613909204221-a39c4d90f209?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHBlcnNvbiUyMHNpZ25pbmclMjBkb2N1bWVudHxlbnwwfHx8fDE3Njg1OTI1NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1629963918958-1b62cfe3fe92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjB2aWV3JTIwc2hvd2luZyUyMGZpbmFpbmNpYWwlMjBjaGFydHxlbnwwfHx8fDE3Njc5ODY2MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "signing document"
     },
     {
@@ -111,7 +111,7 @@
     {
       "id": "financial-charts",
       "description": "A close-up of a laptop screen displaying financial charts and graphs, held by a Black person.",
-      "imageUrl": "https://images.unsplash.com/photo-1642543348745-03b1219c345b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBjaGFydHMlMjBsYXB0b3B8ZW58MHx8fHwxNzY4NTkyODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1653378972336-103e1ea62721?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaW5hbmNpYWwlMjBjaGFydHMlMjBsYXB0b3B8ZW58MHx8fHwxNzY4NTkyODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "financial charts"
     }
   ]
