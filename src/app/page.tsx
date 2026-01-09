@@ -63,7 +63,7 @@ export default function Home() {
             Empowering MSMEs. Accelerating Sustainable Growth.
           </h1>
           <p className="max-w-2xl md:text-xl">
-            Sunbridge Consulting partners with businesses across Nigeria and Africa to provide financial clarity, regulatory confidence, funding readiness, and long-term growth support.
+            We help businesses build strong financial systems, achieve compliance, access funding, and scale sustainably across Nigeria and Africa.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
             <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
