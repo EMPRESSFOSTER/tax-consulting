@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Award, Gem, Handshake, HeartHandshake } from 'lucide-react';
+import { Award, Gem, Handshake, HeartHandshake, Map, ShieldCheck, Target } from 'lucide-react';
 import Link from 'next/link';
 
 const aboutHeroImage = PlaceHolderImages.find((img) => img.id === 'about-hero');
@@ -29,6 +29,30 @@ const coreValues = [
         description: "Our clients' success is our ultimate measure of success. We are dedicated to understanding and serving their unique needs."
     },
 ]
+
+const reasons = [
+  {
+    icon: <Map className="h-12 w-12 text-primary" />,
+    title: 'Local African Expertise',
+    description: 'We are on the ground, with an intrinsic understanding of the cultural, economic, and regulatory nuances of operating in Nigeria and across Africa. Our advice isn\'t theoretical; it\'s practical and born from experience.'
+  },
+  {
+    icon: <ShieldCheck className="h-12 w-12 text-primary" />,
+    title: 'Compliance-Driven Approach',
+    description: 'We believe that strong compliance is not a burden, but a competitive advantage. We build governance and compliance into the DNA of your financial systems, de-risking your operations and making you more attractive to investors.'
+  },
+  {
+    icon: <Target className="h-12 w-12 text-primary" />,
+    title: 'Funding Readiness Experience',
+    description: 'We know what investors look for because we\'ve been on both sides of the table. We prepare you meticulously, ensuring your financials, narrative, and strategy are perfectly aligned to attract capital.'
+  },
+  {
+    icon: <Handshake className="h-12 w-12 text-primary" />,
+    title: 'Long-Term Partnership Mindset',
+    description: 'We are not transactional consultants. We invest in long-term relationships, acting as a true extension of your team. Your growth is our goal, and we are committed to supporting you through every stage of your journey.'
+  }
+];
+
 
 export default function AboutPage() {
   return (
@@ -111,6 +135,31 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <section className="py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Why Choose Sunbridge?</h2>
+            <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
+              Choosing a consulting partner is a critical decision. At Sunbridge, we offer more than just services; we offer a strategic partnership designed for the unique landscape of African business.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {reasons.map((reason) => (
+              <div key={reason.title} className="flex gap-6 items-start">
+                <div className="flex-shrink-0 mt-1">
+                  {reason.icon}
+                </div>
+                <div>
+                  <h3 className="font-headline text-xl font-semibold">{reason.title}</h3>
+                  <p className="text-muted-foreground mt-2">{reason.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
        <section className="bg-primary text-primary-foreground py-16 md:py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl font-bold">Partner with a Team That Shares Your Vision</h2>
