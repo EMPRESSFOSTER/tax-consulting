@@ -60,7 +60,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-primary/80" />
         <div className="relative z-10 flex flex-col items-center gap-6 px-4">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold max-w-4xl">
-            Helping Businesses Build, Comply, Fund, and Scale
+            Empowering MSMEs. Accelerating Sustainable Growth.
           </h1>
           <p className="max-w-2xl md:text-xl">
             Sunbridge Consulting partners with businesses across Nigeria and Africa to provide financial clarity, regulatory confidence, funding readiness, and long-term growth support.
