@@ -2,9 +2,10 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Briefcase, Users, Handshake, TrendingUp, MapPin, BarChart2, Badge } from 'lucide-react';
+import { Briefcase, Users, Handshake, TrendingUp, MapPin, BarChart2 } from 'lucide-react';
 import Link from 'next/link';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
 const projectsHeroImage = PlaceHolderImages.find((img) => img.id === 'projects-hero');
 

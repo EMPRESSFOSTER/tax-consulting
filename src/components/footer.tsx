@@ -6,7 +6,7 @@ import { Logo } from '@/components/logo';
 const navLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/services', label: 'Services' },
-  { href: '/projects-and-impact', label: 'Projects & Impact' },
+  { href: '/services/projects-and-impact', label: 'Projects & Impact' },
   { href: '/events-and-trainings', label: 'Events & Trainings' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },

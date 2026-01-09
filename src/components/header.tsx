@@ -13,7 +13,7 @@ import { Logo } from '@/components/logo';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/projects-and-impact', label: 'Projects & Impact' },
+  { href: '/services/projects-and-impact', label: 'Projects & Impact' },
   { href: '/about', label: 'About' },
   { href: '/events-and-trainings', label: 'Events & Trainings' },
   { href: '/blog', label: 'Blog' },
