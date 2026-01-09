@@ -26,10 +26,10 @@ const services = [
     title: 'Business & Growth Advisory',
     description: 'Growth is more than just increasing revenue. We partner with you to develop sustainable scaling strategies, covering market entry, operational efficiency, team structuring, and performance management to ensure your growth is both rapid and resilient.',
     benefits: [
-      'Scale your operations without sacrificing quality.',
-      'Identify and enter new markets successfully.',
-      'Optimize processes for long-term profitability.',
-      'Build a high-performing team to drive your vision.'
+      'MSME Growth Strategy',
+      'Market Research & Business Diagnostics',
+      'Business Process Improvement',
+      'Capacity Building & Training'
     ],
     forWhom: 'Ambitious companies that have achieved product-market fit and are ready to scale their operations, teams, and market presence.',
     image: PlaceHolderImages.find((img) => img.id === 'growth'),
@@ -39,10 +39,10 @@ const services = [
     title: 'Investment Readiness & Access to Finance',
     description: 'Securing capital is critical for growth. We prepare your business for the rigors of fundraising by developing compelling business plans, creating robust financial models, and perfecting your investor pitch. We connect you with our network of local and international investors.',
     benefits: [
-      'Increase your chances of securing funding.',
-      'Attract the right type of investors for your stage.',
-      'Negotiate better terms and valuation.',
-      'Achieve a state of "funding readiness" at all times.'
+      'Business Plans & Pitch Decks',
+      'Financial Modelling',
+      'Investor Readiness Advisory',
+      'Grant & Development Finance Support'
     ],
     forWhom: 'Startups and scale-ups preparing for pre-seed, seed, or Series A/B funding rounds, and established businesses seeking growth capital or debt financing.',
     image: PlaceHolderImages.find((img) => img.id === 'funding'),
