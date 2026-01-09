@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BarChartBig, Handshake, ShieldCheck, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BarChartBig, Handshake, ShieldCheck, TrendingUp, CheckCircle2, FileText, Briefcase, Rocket, PiggyBank, Scale } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -9,30 +9,42 @@ const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
 const services = [
   {
-    title: 'Financial Systems & Advisory',
+    id: "financial-systems",
+    title: 'Accounting & Financial Management',
     description: 'We build robust financial frameworks that provide clarity and drive decision-making.',
-    icon: <TrendingUp className="h-10 w-10 text-primary" />,
+    icon: <FileText className="h-10 w-10 text-primary" />,
     image: PlaceHolderImages.find((img) => img.id === 'financial-systems'),
   },
   {
-    title: 'Compliance & Regulatory Advisory',
+    id: "growth-support",
+    title: 'Business & Growth Advisory',
+    description: 'Develop sustainable growth strategies to scale your operations effectively.',
+    icon: <Briefcase className="h-10 w-10 text-primary" />,
+    image: PlaceHolderImages.find((img) => img.id === 'growth'),
+  },
+  {
+    id: "funding",
+    title: 'Investment Readiness & Access to Finance',
+    description: 'Prepare your business for investment and connect with the right funding partners.',
+    icon: <Rocket className="h-10 w-10 text-primary" />,
+    image: PlaceHolderImages.find((img) => img.id === 'funding'),
+  },
+  {
+    id: "compliance",
+    title: 'Regulatory & Compliance Services',
     description: 'Navigate complex regulatory landscapes with confidence and ensure full compliance.',
     icon: <ShieldCheck className="h-10 w-10 text-primary" />,
     image: PlaceHolderImages.find((img) => img.id === 'compliance'),
   },
   {
-    title: 'Funding & Capital Advisory',
-    description: 'Prepare your business for investment and connect with the right funding partners.',
-    icon: <Handshake className="h-10 w-10 text-primary" />,
-    image: PlaceHolderImages.find((img) => img.id === 'funding'),
-  },
-  {
-    title: 'Business Growth & Scaling',
-    description: 'Develop sustainable growth strategies to scale your operations effectively.',
-    icon: <BarChartBig className="h-10 w-10 text-primary" />,
-    image: PlaceHolderImages.find((img) => img.id === 'growth'),
+    id: "trade-and-economic-development",
+    title: 'Trade & Economic Development Consulting',
+    description: 'Unlock new opportunities with expert advice on trade and economic development.',
+    icon: <Scale className="h-10 w-10 text-primary" />,
+    image: PlaceHolderImages.find((img) => img.id === 'growth'), // Re-using growth image as a placeholder
   },
 ];
+
 
 const whyChooseUsPoints = [
     'Deep Local and African Expertise',
@@ -82,13 +94,16 @@ export default function Home() {
             <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">What We Do</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">We provide a comprehensive suite of services to support your business at every stage.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
             {services.map((service) => (
-              <div key={service.title} className="flex flex-col items-center text-center p-6">
+              <Link key={service.id} href={`/services#${service.id}`} className="flex flex-col items-center text-center p-6 rounded-lg hover:bg-secondary transition-colors group">
                 {service.icon}
-                <h3 className="font-headline text-xl font-semibold mt-4">{service.title}</h3>
-                <p className="text-muted-foreground mt-2 flex-grow">{service.description}</p>
-              </div>
+                <h3 className="font-headline text-lg font-semibold mt-4">{service.title}</h3>
+                <p className="text-muted-foreground text-sm mt-2 flex-grow">{service.description}</p>
+                <div className="mt-4 text-primary font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                  Learn More <ArrowRight className="inline-block h-4 w-4" />
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -137,18 +152,20 @@ export default function Home() {
             <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">Tailored solutions to power your business's financial health and growth trajectory.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map((service) => (
+            {services.slice(0, 4).map((service) => (
               <Card key={service.title} className="overflow-hidden group">
                 {service.image && (
                   <div className="overflow-hidden">
-                    <Image
-                      src={service.image.imageUrl}
-                      alt={service.image.description}
-                      width={600}
-                      height={400}
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                      data-ai-hint={service.image.imageHint}
-                    />
+                     <Link href={`/services#${service.id}`}>
+                      <Image
+                        src={service.image.imageUrl}
+                        alt={service.image.description}
+                        width={600}
+                        height={400}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        data-ai-hint={service.image.imageHint}
+                      />
+                    </Link>
                   </div>
                 )}
                 <CardHeader>
@@ -157,7 +174,7 @@ export default function Home() {
                 <CardContent>
                   <CardDescription>{service.description}</CardDescription>
                   <Button asChild variant="link" className="p-0 mt-4 font-bold text-primary">
-                    <Link href="/services">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                    <Link href={`/services#${service.id}`}>Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
                   </Button>
                 </CardContent>
               </Card>

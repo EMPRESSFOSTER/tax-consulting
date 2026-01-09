@@ -9,7 +9,7 @@ const servicesHeroImage = PlaceHolderImages.find((img) => img.id === 'services-h
 const services = [
   {
     id: "financial-systems",
-    title: 'Financial Systems & Advisory',
+    title: 'Accounting & Financial Management',
     description: 'We help you build a robust financial backbone for your business. From bookkeeping and accounting systems to financial reporting and strategic forecasting, we provide the tools and insights you need for informed decision-making and operational excellence.',
     benefits: [
       'Gain full clarity on your financial health.',
@@ -21,21 +21,21 @@ const services = [
     image: PlaceHolderImages.find((img) => img.id === 'financial-systems'),
   },
   {
-    id: "compliance",
-    title: 'Compliance & Regulatory Advisory',
-    description: 'The regulatory landscape in Africa can be complex. Our experts guide you through tax compliance, corporate governance, and industry-specific regulations to ensure your business operates with full integrity and avoids costly penalties.',
+    id: "growth-support",
+    title: 'Business & Growth Advisory',
+    description: 'Growth is more than just increasing revenue. We partner with you to develop sustainable scaling strategies, covering market entry, operational efficiency, team structuring, and performance management to ensure your growth is both rapid and resilient.',
     benefits: [
-      'Mitigate risks of non-compliance.',
-      'Enhance your company\'s reputation and trustworthiness.',
-      'Stay ahead of changing regulations.',
-      'Build a strong foundation for investor confidence.'
+      'Scale your operations without sacrificing quality.',
+      'Identify and enter new markets successfully.',
+      'Optimize processes for long-term profitability.',
+      'Build a high-performing team to drive your vision.'
     ],
-    forWhom: 'Businesses of all sizes operating in or expanding to Nigeria and other African markets, ensuring they meet all legal and statutory requirements.',
-    image: PlaceHolderImages.find((img) => img.id === 'compliance'),
+    forWhom: 'Ambitious companies that have achieved product-market fit and are ready to scale their operations, teams, and market presence.',
+    image: PlaceHolderImages.find((img) => img.id === 'growth'),
   },
   {
     id: "funding",
-    title: 'Funding & Capital Advisory',
+    title: 'Investment Readiness & Access to Finance',
     description: 'Securing capital is critical for growth. We prepare your business for the rigors of fundraising by developing compelling business plans, creating robust financial models, and perfecting your investor pitch. We connect you with our network of local and international investors.',
     benefits: [
       'Increase your chances of securing funding.',
@@ -47,22 +47,35 @@ const services = [
     image: PlaceHolderImages.find((img) => img.id === 'funding'),
   },
   {
-    id: "growth-support",
-    title: 'Business Growth & Scaling Support',
-    description: 'Growth is more than just increasing revenue. We partner with you to develop sustainable scaling strategies, covering market entry, operational efficiency, team structuring, and performance management to ensure your growth is both rapid and resilient.',
+    id: "compliance",
+    title: 'Regulatory & Compliance Services',
+    description: 'The regulatory landscape in Africa can be complex. Our experts guide you through tax compliance, corporate governance, and industry-specific regulations to ensure your business operates with full integrity and avoids costly penalties.',
     benefits: [
-      'Scale your operations without sacrificing quality.',
-      'Identify and enter new markets successfully.',
-      'Optimize processes for long-term profitability.',
-      'Build a high-performing team to drive your vision.'
+      'Mitigate risks of non-compliance.',
+      'Enhance your company\'s reputation and trustworthiness.',
+      'Stay ahead of changing regulations.',
+      'Build a strong foundation for investor confidence.'
     ],
-    forWhom: 'Ambitious companies that have achieved product-market fit and are ready to scale their operations, teams, and market presence.',
-    image: PlaceHolderImages.find((img) => img.id === 'growth'),
+    forWhom: 'Businesses of all sizes operating in or expanding to Nigeria and other African markets, ensuring they meet all legal and statutory requirements.',
+    image: PlaceHolderImages.find((img) => img.id === 'compliance'),
+  },
+  {
+    id: "trade-and-economic-development",
+    title: 'Trade & Economic Development Consulting',
+    description: 'We advise on trade policies, market access, and economic development strategies to help businesses and governments unlock new opportunities and foster sustainable growth in the African context.',
+    benefits: [
+        'Navigate international trade complexities.',
+        'Access new markets and supply chains.',
+        'Contribute to and benefit from economic growth.',
+        'Foster public-private partnerships for development.'
+    ],
+    forWhom: 'Corporations, governments, and developmental organizations looking to enhance trade, investment, and economic impact in Africa.',
+    image: PlaceHolderImages.find((img) => img.id === 'growth'), // Re-using image
   },
 ];
 
 const ServiceSection = ({ service, reverse = false }: { service: typeof services[0], reverse?: boolean }) => (
-    <section id={service.id} className="py-12 md:py-20">
+    <section id={service.id} className="py-12 md:py-20 scroll-mt-20">
         <div className="container mx-auto px-4">
             <div className={`grid md:grid-cols-2 gap-12 items-center ${reverse ? 'md:grid-flow-col-dense' : ''}`}>
                 <div className={`space-y-4 ${reverse ? 'md:col-start-2' : ''}`}>
