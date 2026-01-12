@@ -21,25 +21,25 @@
     {
       "id": "compliance",
       "description": "A Black professional signing a formal document, symbolizing regulatory compliance and agreements.",
-      "imageUrl": "https://images.unsplash.com/photo-1592495989226-03f88104f8cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmaW5hbmNpYWwlMjBzdGF0aXRjc3xlbnwwfHx8fDE3Njc5ODY2NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1592495989226-03f88104f8cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmaW5hbmNpYWwlMjBzdGF0aXRjc3xlbnwwfHx8fDE3Njc5ODY2NjR8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "signing document"
     },
     {
       "id": "funding",
       "description": "A firm handshake between two Black business people, signifying a successful funding deal.",
-      "imageUrl": "https://images.unsplash.com/photo-1689152496131-9cecc95cde25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUd28lMjBibGFjayUyMGJ1c2luZXNzJTIwcGVvcGxlJTIwc2hha2luZyUyMGhhbmRzfGVufDB8fHx8MTc2Nzk4NjM0N3ww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1689152496131-9cecc95cde25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUd28lMjBibGFjayUyMGJ1c2luZXNzJTIwcGVvcGxlJTIwc2hha2luZyUyMGhhbmRzfGVufDB8fHx8MTc2Nzk4NjM0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "handshake deal"
     },
     {
       "id": "growth",
       "description": "A small plant sprouting from the ground, symbolizing business growth and potential.",
-      "imageUrl": "https://images.unsplash.com/photo-1458014854819-1a40aa70211c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwbGFudCUyMGdyb3d0aHxlbnwwfHx8fDE3Njc5NTg3MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1458014854819-1a40aa70211c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwbGFudCUyMGdyb3d0aHxlbnwwfHx8fDE3Njc5NTg3MDZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "plant growth"
     },
     {
       "id": "contact",
       "description": "A Black customer service representative with a headset on, smiling in a modern office.",
-      "imageUrl": "https://images.unsplash.com/photo-1558222258-b35359e1c122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHx8fDE3Njg1OTI2MjR8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1765648684555-de2d0f6af467?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMnx8QSUyMGJsYWNrJTIwY3VzdG9tZXIlMjBjYXJlJTIwcmVwcmVzdGVudGl2ZSUyMHdpdGglMjBhJTIwaGVhZHNldG9uJTJDJTIwc21pbGluZyUyMGluJTIwYSUyMG1vcmRlbiUyMG9mZmljZXxlbnwwfHx8fDE3NjgxOTcxNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "customer service"
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "projects-hero",
       "description": "A panoramic view of a bustling city skyline at dusk.",
-      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaXR5JTIwc2t5bGluZXxlbnwwfHx8fDE3Njc5NDA5NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaXR5JTIwc2t5bGluZXxlbnwwfHx8fDE3Njc5NDA5NDB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "city skyline"
     },
     {
