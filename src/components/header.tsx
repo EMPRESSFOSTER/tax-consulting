@@ -69,7 +69,7 @@ const Header = () => {
                     </NavigationMenuContent>
                   </>
                 ) : (
-                  <Link href={link.href!} legacyBehavior passHref>
+                  <Link href={link.href!} passHref legacyBehavior>
                     <NavigationMenuLink active={pathname === link.href} className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-muted-foreground hover:text-primary')}>
                       {link.label}
                     </NavigationMenuLink>
