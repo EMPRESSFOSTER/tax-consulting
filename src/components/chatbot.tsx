@@ -1,144 +1,43 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { Bot, MessageSquare, Send, User, X, Loader2 } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { cn } from '@/lib/utils';
-import { faqChatbot } from '@/ai/flows/faq-chatbot';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-type Message = {
-  role: 'user' | 'assistant';
-  content: string;
-};
+// SVG for WhatsApp Icon
+const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    stroke="currentColor"
+    strokeWidth="0"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M16.75 13.96c.25.13.43.2.5.28.08.08.16.18.16.33a2 2 0 0 1-.42 1.25c-.25.33-.58.6-1 .83-.42.25-.92.42-1.5.42-.58 0-1.17-.08-1.75-.25a8.4 8.4 0 0 1-3.17-1.83 8.4 8.4 0 0 1-1.83-3.17c-.17-.58-.25-1.17-.25-1.75 0-.58.17-1.08.42-1.5.25-.42.58-.75.92-1 .17-.17.33-.25.5-.33.17-.08.3-.13.38-.13h.1a.24.24 0 0 1 .2.08c.08.08.13.2.13.33l.16 1.17c.02.16 0 .3-.08.4l-.3.42c-.08.08-.13.2-.13.3a.5.5 0 0 0 .16.42c.08.16.2.3.4.5.25.25.5.4.75.58.25.2.42.3.58.42.16.08.3.1.42.1h.42l.42-.5c.16-.16.33-.2.5-.16l1.08.42c.16.08.28.16.33.25.08.1.1.2.1.33a.6.6 0 0 1-.16.42l-.5.58z M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10z"></path>
+  </svg>
+);
 
-const Chatbot = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
-    }
-  }, [messages]);
-  
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
-
-    const userMessage: Message = { role: 'user', content: input };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
-    setIsLoading(true);
-
-    try {
-      const response = await faqChatbot({ query: input });
-      const assistantMessage: Message = { role: 'assistant', content: response.response };
-      setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error) {
-      console.error("Chatbot error:", error);
-      const errorMessage: Message = { role: 'assistant', content: "I'm sorry, I encountered an error. Please try again." };
-      setMessages((prev) => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+const WhatsAppButton = () => {
+  const phoneNumber = '2347060657821';
+  const whatsappUrl = `https://wa.me/${phoneNumber}`;
 
   return (
-    <>
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-[425px] h-[70vh] flex flex-col p-0">
-          <DialogHeader className="p-4 border-b">
-            <DialogTitle className="font-headline flex items-center gap-2">
-                <Bot className="h-6 w-6 text-primary" /> Sunbridge AI Assistant
-            </DialogTitle>
-          </DialogHeader>
-          <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                  <Avatar className="h-8 w-8">
-                      <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20} /></AvatarFallback>
-                  </Avatar>
-                  <div className="bg-secondary rounded-lg p-3 max-w-[80%]">
-                      <p className="text-sm">Hello! How can I help you today? Ask me anything about Sunbridge Consulting.</p>
-                  </div>
-              </div>
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={cn(
-                    'flex items-start gap-3',
-                    message.role === 'user' ? 'justify-end' : 'justify-start'
-                  )}
-                >
-                  {message.role === 'assistant' && (
-                     <Avatar className="h-8 w-8">
-                        <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20} /></AvatarFallback>
-                    </Avatar>
-                  )}
-                  <div
-                    className={cn(
-                      'rounded-lg p-3 max-w-[80%]',
-                      message.role === 'user'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-secondary'
-                    )}
-                  >
-                    <p className="text-sm">{message.content}</p>
-                  </div>
-                   {message.role === 'user' && (
-                     <Avatar className="h-8 w-8">
-                        <AvatarFallback><User size={20} /></AvatarFallback>
-                    </Avatar>
-                  )}
-                </div>
-              ))}
-              {isLoading && (
-                 <div className="flex items-start gap-3">
-                    <Avatar className="h-8 w-8">
-                        <AvatarFallback className="bg-primary text-primary-foreground"><Bot size={20} /></AvatarFallback>
-                    </Avatar>
-                    <div className="bg-secondary rounded-lg p-3 max-w-[80%] flex items-center">
-                        <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                    </div>
-                </div>
-              )}
-            </div>
-          </ScrollArea>
-          <DialogFooter className="p-4 border-t">
-            <form onSubmit={handleSendMessage} className="flex w-full items-center gap-2">
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about our services..."
-                className="flex-1"
-                disabled={isLoading}
-              />
-              <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
-                <Send className="h-4 w-4" />
-                <span className="sr-only">Send message</span>
-              </Button>
-            </form>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-      
-      <Button
-        size="icon"
-        className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-primary hover:bg-primary/90"
-        onClick={() => setIsOpen(true)}
-        aria-label="Open chatbot"
-      >
-        <MessageSquare className="h-7 w-7" />
-      </Button>
-    </>
+    <Button
+      asChild
+      size="icon"
+      className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#128C7E] text-white"
+      aria-label="Chat on WhatsApp"
+    >
+      <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+        <WhatsAppIcon className="h-7 w-7" />
+      </Link>
+    </Button>
   );
 };
 
-export default Chatbot;
+export default WhatsAppButton;
