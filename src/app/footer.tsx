@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { Instagram, Linkedin, Twitter } from 'lucide-react';
+import { Instagram, Linkedin, Twitter, Facebook } from 'lucide-react';
 import { Logo } from '@/components/logo';
 
 const navLinks = [
@@ -28,6 +28,7 @@ const socialLinks = [
   { href: '#', icon: <Twitter className="h-5 w-5" />, label: 'Twitter' },
   { href: '#', icon: <Linkedin className="h-5 w-5" />, label: 'LinkedIn' },
   { href: 'https://www.instagram.com/sunbridgeconsultingng?igsh=ajBjaWhpM2o3ZjJo', icon: <Instagram className="h-5 w-5" />, label: 'Instagram' },
+  { href: 'https://www.facebook.com/share/1D9MtytGQa/', icon: <Facebook className="h-5 w-5" />, label: 'Facebook' },
 ];
 
 const Footer = () => {
