@@ -164,7 +164,7 @@ export default function AboutPage() {
               <h3 className="font-headline text-2xl font-bold mt-4">Daniel Chibuikem Anazia</h3>
               <p className="text-muted-foreground font-medium">Founder &amp; Principal Advisor</p>
               <Button asChild variant="link">
-                <Link href="https://www.linkedin.com/in/daniel-anazia-chibuikem-9a07a1139/" target="_blank" rel="noopener noreferrer" className="mt-2 text-primary hover:underline">
+                <Link href="https://www.linkedin.com/in/danielanazia2025/" target="_blank" rel="noopener noreferrer" className="mt-2 text-primary hover:underline">
                     <Linkedin className="inline-block h-5 w-5 mr-2" /> LinkedIn Profile
                 </Link>
               </Button>

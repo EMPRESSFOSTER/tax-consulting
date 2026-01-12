@@ -66,7 +66,7 @@ export default function FounderPage() {
                 <h1 className="font-headline text-3xl font-bold mt-6">Daniel Chibuikem Anazia</h1>
                 <p className="text-muted-foreground font-medium mt-1">Founder &amp; Principal Advisor</p>
                 <Button asChild variant="outline" className="mt-4">
-                  <Link href="https://www.linkedin.com/in/daniel-anazia-chibuikem-9a07a1139/" target="_blank" rel="noopener noreferrer">
+                  <Link href="https://www.linkedin.com/in/danielanazia2025/" target="_blank" rel="noopener noreferrer">
                     <Linkedin className="mr-2 h-4 w-4" /> LinkedIn Profile
                   </Link>
                 </Button>
