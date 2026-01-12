@@ -14,7 +14,7 @@ const navLinks = [
 
 const socialLinks = [
   { href: '#', icon: <Twitter className="h-5 w-5" />, label: 'Twitter' },
-  { href: '#', icon: <Linkedin className="h-5 w-5" />, label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/company/sunbridge-consulting/', icon: <Linkedin className="h-5 w-5" />, label: 'LinkedIn' },
   { href: 'https://www.instagram.com/sunbridgeconsultingng?igsh=ajBjaWhpM2o3ZjJo', icon: <Instagram className="h-5 w-5" />, label: 'Instagram' },
   { href: 'https://www.facebook.com/share/1D9MtytGQa/', icon: <Facebook className="h-5 w-5" />, label: 'Facebook' },
 ];
@@ -54,7 +54,7 @@ const Footer = () => {
               <h3 className="font-headline font-semibold text-primary">Connect</h3>
               <div className="flex items-center gap-4 mt-4">
                 {socialLinks.map(({ href, icon, label }) => (
-                  <Link key={label} href={href} aria-label={label} className="text-muted-foreground hover:text-primary transition-colors">
+                  <Link key={label} href={href} aria-label={label} className="text-muted-foreground hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
                     {icon}
                   </Link>
                 ))}
