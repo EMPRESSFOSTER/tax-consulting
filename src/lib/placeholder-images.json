@@ -9,7 +9,7 @@
     {
       "id": "about",
       "description": "A group of smiling Black business professionals, representing a collaborative team.",
-      "imageUrl": "https://images.unsplash.com/photo-1749062238703-83f7ce3e6d44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxBJTIwZ3JvdXAlMjBvZiUyMGJsYWNrJTIwc21pbGluZyUyMGJ1aXNuZXNzJTIwcHJvZmVzc2lvbmFsc3xlbnwwfHx8fDE3Njc5ODY0Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649710010158-fda071ffa817?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmZlc3Npb25hbCUyMGJsYWNrJTIwbWFuJTIwd2VhcmluZyUyMGElMjBibGFjayUyMHN1aXQlMjBzaXRpbmclMjBvbiUyMGhpcyUyMGNoYWlyJTIwZmFjaW5nJTIwaGlzJTIwbGFwdG9wfGVufDB8fHx8MTc2ODE5Njg4NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "black business team"
     },
     {
@@ -27,7 +27,7 @@
     {
       "id": "funding",
       "description": "A firm handshake between two Black business people, signifying a successful funding deal.",
-      "imageUrl": "https://images.unsplash.com/photo-1689152496131-9cecc95cde25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUd28lMjBibGFjayUyMGJ1c2luZXNzJTIwcGVvcGxlJTIwc2hha2luZyUyMGhhbmRzfGVufDB8fHx8MTc2Nzk4NjM0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1689152496131-9cecc95cde25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUd28lMjBibGFjayUyMGJ1c2luZXNzJTIwcGVvcGxlJTIwc2hha2luZyUyMGhhbmRzfGVufDB8fHx8MTc2Nzk4NjM0N3ww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "handshake deal"
     },
     {
@@ -39,13 +39,13 @@
     {
       "id": "contact",
       "description": "A Black customer service representative with a headset on, smiling in a modern office.",
-      "imageUrl": "https://images.unsplash.com/photo-1558222258-b35359e1c122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHx8fDE3Njg1OTI2MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1558222258-b35359e1c122?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHx8fDE3Njg1OTI2MjR8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "customer service"
     },
     {
       "id": "services-hero",
       "description": "Architectural detail of a modern building, representing structure and systems.",
-      "imageUrl": "https://images.unsplash.com/photo-1554793000-245d3a3c2a51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzY3OTAxNjkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1554793000-245d3a3c2a51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzY3OTAxNjkyfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "modern architecture"
     },
     {
@@ -57,37 +57,37 @@
     {
       "id": "about-hero",
       "description": "A team of Black colleagues looking at a laptop screen together in a bright office.",
-      "imageUrl": "https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHRlYW0lMjBjb2xsYWJvcmF0aW9ufGVufDB8fHx8MTc2ODU5MjY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHRlYW0lMjBjb2xsYWJvcmF0aW9ufGVufDB8fHx8MTc2ODU5MjY3N3ww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "team collaboration"
     },
     {
       "id": "impact-project-1",
       "description": "Group of young African entrepreneurs in a coding workshop.",
-      "imageUrl": "https://images.unsplash.com/photo-1651796694735-807cbbfc8454?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoYXBweSUyMGJsYWNrJTIweW91dGhzJTIwfGVufDB8fHx8MTc2Nzk4Njc2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1651796694735-807cbbfc8454?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoYXBweSUyMGJsYWNrJTIweW91dGhzJTIwfGVufDB8fHx8MTc2Nzk4Njc2OXww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "youth employment"
     },
     {
       "id": "impact-project-2",
       "description": "An NGO worker helping a community in a rural African village.",
-      "imageUrl": "https://images.unsplash.com/photo-1643297653753-2d3f459edc6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXBweSUyMGJsYWNrJTIwZG9jdG9yJTIwc2hvd2luZyUyMHRodW1icyUyMHVwfGVufDB8fHx8MTc2Nzk4NjgzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643297653753-2d3f459edc6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXBweSUyMGJsYWNrJTIwZG9jdG9yJTIwc2hvd2luZyUyMHRodW1icyUyMHVwfGVufDB8fHx8MTc2Nzk4NjgzNnww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "NGO capacity"
     },
     {
       "id": "impact-project-3",
       "description": "Busy marketplace in Africa, showcasing local trade and economy.",
-      "imageUrl": "https://images.unsplash.com/photo-1734866689982-2afd07eb149a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhJTIwYnVzeSUyMG1hcmtldCUyMHBsYWNlJTIwaW4lMjBhZnJpY2F8ZW58MHx8fHwxNzY3OTg2ODgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1734866689982-2afd07eb149a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhJTIwYnVzeSUyMG1hcmtldCUyMHBsYWNlJTIwaW4lMjBhZnJpY2F8ZW58MHx8fHwxNzY3OTg2ODgzfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "trade investment"
     },
     {
       "id": "events-hero",
       "description": "A speaker on stage at a large business conference.",
-      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGNvbmZlcmVuY2V8ZW58MHx8fHwxNzY3OTg1Njg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGNvbmZlcmVuY2V8ZW58MHx8fHwxNzY3OTg1Njg4fDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "business conference"
     },
     {
       "id": "financial-literacy",
       "description": "A Black teacher explaining something to a group of engaged students in a classroom.",
-      "imageUrl": "https://images.unsplash.com/photo-1542744095-291d1f67b221?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxibGFjayUyMHRlYWNoZXIlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzY4NTkyNzEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542744095-291d1f67b221?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxibGFjayUyMHRlYWNoZXIlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzY4NTkyNzEwfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "financial literacy"
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "founder",
       "description": "Portrait of a confident and professional Black business person.",
-      "imageUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHByb2Zlc3Npb25hbCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2ODU5Mjc2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHByb2Zlc3Npb25hbCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2ODU5Mjc2M3ww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "professional portrait"
     },
     {
