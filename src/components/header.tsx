@@ -39,7 +39,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
+      <div className="container mx-auto flex h-24 md:h-32 max-w-7xl items-center justify-between px-4">
         <Logo />
 
         <NavigationMenu className="hidden md:flex">
@@ -69,11 +69,11 @@ const Header = () => {
                     </NavigationMenuContent>
                   </>
                 ) : (
-                  <Link href={link.href!} legacyBehavior passHref>
-                    <NavigationMenuLink active={pathname === link.href} className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-muted-foreground hover:text-primary')}>
+                  <NavigationMenuLink asChild active={pathname === link.href}>
+                    <Link href={link.href!} className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-muted-foreground hover:text-primary')}>
                       {link.label}
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 )}
               </NavigationMenuItem>
             ))}

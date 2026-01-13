@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   title: 'Sunbridge Consulting | Financial Systems, Compliance, and Growth',
   description: 'Sunbridge Consulting helps businesses across Nigeria and Africa build strong financial systems, achieve regulatory compliance, access funding, and scale sustainably.',
   keywords: ['financial consulting', 'SME advisory', 'regulatory compliance', 'business funding', 'Nigeria', 'Africa'],
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({

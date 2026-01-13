@@ -36,7 +36,7 @@ export default function ContactPage() {
                         </div>
                          <div className="flex items-start gap-4">
                             <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                            <span className="text-lg">123 Business Avenue, Victoria Island, Lagos, Nigeria</span>
+                            <span className="text-lg">3 Facon Club Road, By Koka Junction, Asaba, Delta state</span>
                         </div>
                     </div>
                      <div>

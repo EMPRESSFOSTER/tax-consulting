@@ -98,14 +98,14 @@
     },
     {
       "id": "founder",
-      "description": "Portrait of a confident and professional Black business person.",
-      "imageUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibGFjayUyMHByb2Zlc3Npb25hbCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2ODU5Mjc2M3ww&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "professional portrait"
+      "description": "Portrait of Daniel Chibuikem Anazia, Founder & Principal Advisor.",
+      "imageUrl": "https://res.cloudinary.com/dckzcp4im/image/upload/t_daniel-anazie/FB_IMG_1768137700902_ar0liw.jpg",
+      "imageHint": "founder portrait"
     },
     {
       "id": "industries-hero",
       "description": "A vibrant and busy industrial port with cranes and shipping containers.",
-      "imageUrl": "https://images.unsplash.com/photo-1577968512269-450f381830b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXN5JTIwaW5kdXN0cmlhbCUyMHBvcnR8ZW58MHx8fHwxNzY4NTcyMDUzfDA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1577968512269-450f381830b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXN5JTIwaW5kdXN0cmlhbCUyMHBvcnR8ZW58MHx8fHwxNzY4NTcyMDU Hw0&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "industrial port"
     },
     {

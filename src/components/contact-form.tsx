@@ -16,7 +16,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { submitContactForm } from '@/app/contact/actions';
 import { Loader2 } from 'lucide-react';
 
 const formSchema = z.object({
@@ -43,24 +42,25 @@ export function ContactForm() {
   const { isSubmitting } = form.formState;
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      const result = await submitContactForm(values);
-      if (result.success) {
-        toast({
-          title: 'Message Sent!',
-          description: 'Thank you for reaching out. We will get back to you shortly.',
-        });
-        form.reset();
-      } else {
-        throw new Error(result.error);
-      }
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: 'There was a problem with your request. Please try again.',
-      });
-    }
+    const subject = `Consultation Request: ${values.service}`;
+    const body = `Name: ${values.name}
+Email: ${values.email}
+Company: ${values.company || 'N/A'}
+Service: ${values.service}
+
+Message:
+${values.message}`;
+
+    const mailtoLink = `mailto:sunbridgeconsulting18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoLink;
+
+    toast({
+      title: 'Opening Email Client',
+      description: 'Please review and send the drafted email to complete your request.',
+    });
+
+    form.reset();
   }
 
   return (
