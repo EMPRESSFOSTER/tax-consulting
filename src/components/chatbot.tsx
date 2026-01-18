@@ -24,7 +24,8 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const WhatsAppButton = () => {
   const phoneNumber = '2347060657821';
-  const whatsappUrl = `https://wa.me/${phoneNumber}`;
+  const message = encodeURIComponent("Hi, I am interested in your service and would like to know more");
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
   return (
     <Button
