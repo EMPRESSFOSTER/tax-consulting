@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/logo';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
@@ -39,7 +39,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-24 md:h-32 max-w-7xl items-center justify-between px-4">
+      <div className="container mx-auto flex h-16 md:h-32 max-w-7xl items-center justify-between px-4">
         <Logo />
 
         <NavigationMenu className="hidden md:flex">
@@ -50,7 +50,7 @@ const Header = () => {
                   <>
                     <NavigationMenuTrigger 
                       className={cn(
-                        'transition-colors hover:text-primary bg-transparent text-sm font-medium',
+                        'transition-colors hover:bg-primary hover:text-white bg-transparent text-sm font-medium',
                         link.subLinks.some(sub => pathname === sub.href) ? 'text-primary' : 'text-muted-foreground'
                       )}
                     >
@@ -70,7 +70,7 @@ const Header = () => {
                   </>
                 ) : (
                   <NavigationMenuLink asChild active={pathname === link.href}>
-                    <Link href={link.href!} className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-muted-foreground hover:text-primary')}>
+                    <Link href={link.href!} className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-muted-foreground hover:bg-primary hover:text-white')}>
                       {link.label}
                     </Link>
                   </NavigationMenuLink>
@@ -93,6 +93,7 @@ const Header = () => {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="p-0 w-[80vw]">
+                    <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                     <div className="flex flex-col h-full">
                         <div className="flex items-center justify-between p-4 border-b">
                             <Logo />
@@ -106,7 +107,6 @@ const Header = () => {
                               <div key={link.label}>
                                 {link.subLinks ? (
                                   <div className="flex flex-col gap-2">
-                                     <span className="text-lg font-medium text-muted-foreground px-2 pt-2">{link.label}</span>
                                      {link.subLinks.map(subLink => (
                                        <Link
                                           key={subLink.href}
@@ -162,7 +162,7 @@ const ListItem = React.forwardRef<
           href={href!}
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-white focus:bg-accent focus:text-accent-foreground",
             className
           )}
           {...props}

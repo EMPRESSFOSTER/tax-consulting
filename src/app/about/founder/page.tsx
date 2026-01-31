@@ -47,7 +47,7 @@ export default function FounderPage() {
           <div className="grid md:grid-cols-3 gap-12 items-start">
             
             {/* Left Sidebar */}
-            <div className="md:col-span-1 space-y-8 sticky top-24">
+            <div className="md:col-span-1 space-y-8 md:sticky md:top-36">
               <div className="flex flex-col items-center text-center">
                 {founderImage ? (
                   <Image

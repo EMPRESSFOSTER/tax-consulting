@@ -6,7 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { blogPosts } from '@/lib/blog-data';
+import { blogPosts } from '../../lib/blog-data';
 
 const blogHeroImage = PlaceHolderImages.find((img) => img.id === 'blog-hero');
 
