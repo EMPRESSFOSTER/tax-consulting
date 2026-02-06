@@ -63,6 +63,9 @@ const Footer = () => {
         </div>
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Sunbridge Consulting. All rights reserved.</p>
+          <p className="mt-2">
+            Built by <Link href="https://emprestech.netlify.app/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">EMPRESSTECH</Link>
+          </p>
         </div>
       </div>
     </footer>
