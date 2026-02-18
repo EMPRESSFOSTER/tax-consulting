@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 
+import { blogPosts } from '@/lib/blog-data';
+
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
 const services = [
@@ -57,36 +59,6 @@ const whyChooseUsPoints = [
     'Customized Solutions for Your Business',
     'Commitment to Sustainable Growth'
 ]
-
-const blogPosts = [
-  {
-    slug: 'demystifying-financial-statements-for-smes',
-    title: 'Demystifying Financial Statements: A Guide for SME Owners in Nigeria',
-    category: 'Financial Management',
-    author: 'Daniel Chibuikem Anazia',
-    date: 'July 26, 2024',
-    excerpt: 'Understand the three core financial statements—Balance Sheet, Income Statement, and Cash Flow—and how they tell the story of your business health.',
-    image: PlaceHolderImages.find((img) => img.id === 'financial-charts'),
-  },
-  {
-    slug: 'navigating-the-regulatory-landscape-in-africa',
-    title: 'Navigating the Regulatory Landscape: Compliance Essentials for African Startups',
-    category: 'Compliance',
-    author: 'Daniel Chibuikem Anazia',
-    date: 'July 22, 2024',
-    excerpt: 'From tax registration to corporate governance, here are the key regulatory hurdles every African startup must overcome to ensure long-term success.',
-    image: PlaceHolderImages.find((img) => img.id === 'compliance'),
-  },
-  {
-    slug: 'the-art-of-the-investor-pitch',
-    title: 'The Art of the Investor Pitch: Securing Your First Round of Funding',
-    category: 'Funding',
-    author: 'Daniel Chibuikem Anazia',
-    date: 'July 18, 2024',
-    excerpt: 'Your pitch deck is more than just slides; it\'s your story. Learn how to craft a compelling narrative that resonates with investors and gets you funded.',
-    image: PlaceHolderImages.find((img) => img.id === 'funding'),
-  },
-];
 
 
 export default function Home() {

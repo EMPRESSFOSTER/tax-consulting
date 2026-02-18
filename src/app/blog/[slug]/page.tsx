@@ -5,13 +5,44 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { blogPosts } from '../../../lib/blog-data';
+import { blogPosts } from '@/lib/blog-data';
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+// Force dynamic rendering if static params miss something
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  try {
+    return blogPosts.map((post) => ({
+      slug: post.slug,
+    }));
+  } catch (error) {
+    console.error('Error generating static params:', error);
+    return [];
+  }
+}
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  console.log('Resolving blog post path for slug:', slug);
+  
+  if (!slug) {
+     console.error('No slug provided');
+     notFound();
+  }
+
+  const decodedSlug = decodeURIComponent(slug);
+  const post = blogPosts.find((p) => p.slug === decodedSlug);
+  
+  console.log('Found post title:', post?.title);
 
   if (!post) {
+    console.error(`Post not found for slug: ${slug} (decoded: ${decodedSlug})`);
+    // List available slugs to help debug
+    console.log('Available slugs:', blogPosts.map(p => p.slug));
     notFound();
   }
 
