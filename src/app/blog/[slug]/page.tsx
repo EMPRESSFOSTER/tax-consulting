@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { blogPosts } from '@/lib/blog-data';
+import { DownloadBriefForm } from '@/components/DownloadBriefForm';
 
 // Force dynamic rendering if static params miss something
 export const dynamicParams = true;
@@ -93,13 +94,31 @@ export default async function BlogPostPage({ params }: Props) {
              </Link>
           </Button>
 
-          <div className="prose prose-lg dark:prose-invert max-w-none">
-            {post.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-muted-foreground leading-loose mb-8 text-lg md:text-xl font-body">
-                {paragraph.trim()}
-              </p>
-            ))}
+          <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
+            {post.content.split('\n\n').map((paragraph, index) => {
+              const trimmed = paragraph.trim();
+              if (trimmed.toLowerCase().includes('download the full brief (here)')) {
+                return null;
+              }
+              return (
+                <p key={index} className="text-muted-foreground leading-loose mb-8 text-lg md:text-xl font-body">
+                  {trimmed}
+                </p>
+              );
+            })}
           </div>
+
+          {post.slug === 'take-power-into-your-hands-delta-state-electricity' && (
+            <div className="flex flex-col items-center justify-center p-12 bg-secondary/30 rounded-3xl border border-border/50 text-center space-y-8 shadow-inner">
+               <div className="space-y-4">
+                  <h3 className="text-3xl font-black uppercase tracking-tight text-primary leading-tight">Ready to Take Power into Your Hands?</h3>
+                  <p className="text-muted-foreground text-lg max-w-md mx-auto leading-relaxed">
+                     Get the comprehensive community power roadmap and case study delivered to your inbox now.
+                  </p>
+               </div>
+               <DownloadBriefForm />
+            </div>
+          )}
 
           <div className="mt-20 pt-10 border-t border-border/50">
              <div className="flex flex-col md:flex-row items-start md:items-center gap-6 bg-secondary/20 p-8 rounded-2xl">
