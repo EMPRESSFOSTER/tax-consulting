@@ -209,11 +209,13 @@ image: blogHeroImage ? {
 
     But there’s a solution within reach: communities, estates, and cooperative societies can generate their own electricity, using captive power plants and modern legal frameworks and even turn it into an investment opportunity.
 
-    What Is a Captive Power Plant (IPP) and Why It Matters
+    **What Is a Captive Power Plant (IPP) and Why It Matters**
 
     A captive power plant is a private electricity plant built to supply power primarily to a specific user or group, instead of the public grid.
 
     Think of it as your own mini electricity company, dedicated to providing reliable, uninterrupted power for your estate, business park, or community.
+
+    ![Premium residential estate in Delta State powered by integrated rooftop solar solutions.](/blog/delta_solar_estate.png)
 
     Benefits include:
 
@@ -228,7 +230,7 @@ image: blogHeroImage ? {
     Natural Gas (LNG/CNG): Clean, affordable, and widely available in Delta State
 
 
-    Delta State Electricity Law: A Powerful Enabler
+    **Delta State Electricity Law: A Powerful Enabler**
 
     The Delta State Electricity Law (2024/25) gives the state the authority to license, regulate, and support electricity generation projects.
 
@@ -246,6 +248,8 @@ image: blogHeroImage ? {
 
     Purpose: 24/7 reliable electricity for government offices
 
+    ![Delta Progressive Power IPP in Asaba, Delta State - leading the way in independent power projects.](/blog/asaba_power_plant.png)
+
     Funding: Public-private partnership
 
     Status: Operational 
@@ -253,9 +257,11 @@ image: blogHeroImage ? {
 
     This demonstrates that small, dedicated power projects work, even in Delta State, and can provide continuous, cost-effective electricity.
 
-    How Communities and Estates Can Build Their Own IPP
+    **How Communities and Estates Can Build Their Own IPP**
 
     Cooperative societies are a perfect vehicle for this. In Nigeria, cooperatives are trusted, familiar, and legally recognised, making it easier for communities to pool resources and fund projects. Here’s a step-by-step roadmap:
+
+    ![A community board meeting in Delta State reviewing the Community Solar Project Roadmap.](/blog/community_power_cooperative.png)
 
     1. Form a Cooperative or Community Group: A registered cooperative can raise funds from members and legally manage operations.
 
@@ -299,7 +305,7 @@ image: blogHeroImage ? {
 
     With the right advice, communities and cooperatives can replicate government successes like the Asaba Secretariat IPP, creating a reliable and profitable electricity ecosystem.
 
-    Conclusion
+    **Conclusion**
 
     Delta State no longer needs to rely solely on the national grid. With captive power plants, LNG/CNG or hybrid fuels, cooperative societies, and the Delta Electricity Law, reliable electricity is within reach for communities, estates, and small businesses.
 
@@ -309,8 +315,8 @@ image: blogHeroImage ? {
 
     Download the Full Brief (here)`,
     image: {
-      imageUrl: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-      description: 'A modern independent power plant with natural gas turbines, symbolizing energy independence in Delta State.'
+      imageUrl: '/blog/delta_solar_estate.png',
+      description: 'Premium residential estate in Delta State powered by integrated rooftop solar solutions.'
     }
   }
 ];

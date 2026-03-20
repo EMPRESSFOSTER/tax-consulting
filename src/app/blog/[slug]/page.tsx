@@ -57,6 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
             fill
             className="object-cover"
             priority
+            unoptimized
           />
         )}
         <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
@@ -100,9 +101,39 @@ export default async function BlogPostPage({ params }: Props) {
               if (trimmed.toLowerCase().includes('download the full brief (here)')) {
                 return null;
               }
+              
+              // Simple check for markdown-style image tags: ![description](url)
+              const imageMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+              if (imageMatch) {
+                const [, description, imageUrl] = imageMatch;
+                return (
+                  <div key={index} className="my-12 relative h-[400px] w-full rounded-2xl overflow-hidden shadow-xl">
+                    <Image
+                      src={imageUrl}
+                      alt={description}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                    <div className="absolute bottom-4 left-4 right-4 bg-black/50 backdrop-blur-md p-3 rounded-lg text-white text-xs font-semibold">
+                      {description}
+                    </div>
+                  </div>
+                );
+              }
+
+              // Process bold text: **text**
+              const parts = trimmed.split(/(\*\*.*?\*\*)/g);
+              const processedContent = parts.map((part, i) => {
+                if (part.startsWith('**') && part.endsWith('**')) {
+                  return <strong key={i} className="text-foreground font-black uppercase tracking-tight">{part.slice(2, -2)}</strong>;
+                }
+                return part;
+              });
+
               return (
                 <p key={index} className="text-muted-foreground leading-loose mb-8 text-lg md:text-xl font-body">
-                  {trimmed}
+                  {processedContent}
                 </p>
               );
             })}

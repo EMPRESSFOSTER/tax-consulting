@@ -58,9 +58,15 @@ export function DownloadBriefForm() {
     
     const mailtoLink = `mailto:info@sunbridgeconsulting.com.ng?subject=${subject}&body=${body}`;
     
-    // Simulate API call and then open mailto
+    // Simulate API call and then open mailto + trigger download
     await new Promise((resolve) => setTimeout(resolve, 800));
+    
+    // Open mailto link for lead capture
     window.location.href = mailtoLink;
+    
+    // Trigger the file download immediately
+    const downloadUrl = "https://drive.google.com/uc?export=download&id=1vNKU0eKbE96z96Djjt_V_S_q5kaR_YmJ";
+    window.open(downloadUrl, '_blank');
     
     setIsSubmitting(false);
     setIsSuccess(true);
