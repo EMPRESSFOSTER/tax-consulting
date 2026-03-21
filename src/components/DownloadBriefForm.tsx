@@ -43,61 +43,59 @@ export function DownloadBriefForm() {
       ageBracket: formData.get('ageBracket'),
     };
 
-    // Construct mailto link
-    const subject = encodeURIComponent(`New Article Download Brief Form Submission - ${data.fullName}`);
-    const body = encodeURIComponent(
-      `New Brief Request Details:\n\n` +
-      `Full Name: ${data.fullName}\n` +
-      `WhatsApp: ${data.whatsapp}\n` +
-      `Gender: ${data.gender}\n` +
-      `Location: ${data.location}\n` +
-      `Profession: ${data.profession}\n` +
-      `Age Bracket: ${data.ageBracket}\n\n` +
-      `--- Sent from Sunbridge Consulting Blog ---`
-    );
-    
-    const mailtoLink = `mailto:info@sunbridgeconsulting.com.ng?subject=${subject}&body=${body}`;
-    
-    // Simulate API call and then open mailto + trigger download
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    
-    // Open mailto link for lead capture
-    window.location.href = mailtoLink;
-    
-    // Trigger the file download immediately
-    const downloadUrl = "https://drive.google.com/uc?export=download&id=1vNKU0eKbE96z96Djjt_V_S_q5kaR_YmJ";
-    window.open(downloadUrl, '_blank');
-    
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    
-    toast({
-      title: "Success!",
-      description: "Opening your email client to send the request...",
-    });
+    // Send data to our API
+    try {
+      const response = await fetch('/api/contact/brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
 
-    // Close after a short delay
-    setTimeout(() => {
-       setIsOpen(false);
-       setIsSuccess(false);
-    }, 4000);
+      if (!response.ok) throw new Error('Failed to send message');
+      
+      // Trigger the file download immediately
+      const downloadUrl = "https://drive.google.com/uc?export=download&id=1vNKU0eKbE96z96Djjt_V_S_q5kaR_YmJ";
+      window.open(downloadUrl, '_blank');
+      
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      
+      toast({
+        title: "Download Started!",
+        description: "Your brief is downloading. We'll be in touch!",
+      });
+
+      // Close after a short delay
+      setTimeout(() => {
+         setIsOpen(false);
+         setIsSuccess(false);
+      }, 4000);
+    } catch (error) {
+      console.error('Submission error:', error);
+      setIsSubmitting(false);
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again or contact us directly.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="w-full md:w-auto bg-primary hover:bg-primary/90 text-white font-bold py-6 px-10 rounded-xl shadow-xl transition-all hover:scale-105 gap-2 uppercase tracking-widest">
+        <Button size="lg" className="w-full md:w-auto bg-primary hover:bg-primary/90 text-white font-bold py-4 md:py-6 px-6 md:px-10 rounded-xl shadow-xl transition-all hover:scale-105 gap-2 uppercase tracking-widest text-sm md:text-base">
           <DownloadCloud className="h-5 w-5" />
           Download Article
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] p-8 rounded-3xl border-none shadow-2xl bg-background/95 backdrop-blur-xl">
+      <DialogContent className="w-[95%] max-w-[500px] p-6 md:p-10 rounded-[2rem] border-none shadow-2xl bg-background/95 backdrop-blur-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="mb-6">
-          <DialogTitle className="text-3xl font-black uppercase tracking-tight text-primary flex items-center gap-3">
-             <DownloadCloud className="h-8 w-8" />
+          <DialogTitle className="text-xl md:text-3xl font-black uppercase tracking-tight text-primary flex items-center gap-3">
+             <DownloadCloud className="h-6 w-6 md:h-8 md:w-8 flex-shrink-0" />
              Get the Full Brief
           </DialogTitle>
-          <DialogDescription className="text-muted-foreground text-lg leading-relaxed">
+          <DialogDescription className="text-muted-foreground text-sm md:text-lg leading-relaxed">
             Please provide your details to download the complete case study and roadmap for community power in Delta State.
           </DialogDescription>
         </DialogHeader>
@@ -163,7 +161,7 @@ export function DownloadBriefForm() {
               </Select>
             </div>
 
-            <Button type="submit" disabled={isSubmitting} className="w-full bg-primary hover:bg-primary/90 text-white font-black py-8 rounded-2xl shadow-2xl transition-all hover:scale-[1.02] text-xl uppercase tracking-[0.2em]">
+            <Button type="submit" disabled={isSubmitting} className="w-full bg-primary hover:bg-primary/90 text-white font-black py-6 md:py-8 rounded-2xl shadow-2xl transition-all hover:scale-[1.02] text-lg md:text-xl uppercase tracking-[0.1em] md:tracking-[0.2em]">
               {isSubmitting ? "Processing..." : "Submit & Download"}
             </Button>
           </form>

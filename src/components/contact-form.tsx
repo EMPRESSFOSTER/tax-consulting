@@ -41,26 +41,30 @@ export function ContactForm() {
 
   const { isSubmitting } = form.formState;
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    const subject = `Consultation Request: ${values.service}`;
-    const body = `Name: ${values.name}
-Email: ${values.email}
-Company: ${values.company || 'N/A'}
-Service: ${values.service}
+    // Send data to our API
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
 
-Message:
-${values.message}`;
+      if (!response.ok) throw new Error('Failed to send message');
+      
+      toast({
+        title: 'Message Sent!',
+        description: "We've received your request and will get back to you within 24 hours.",
+      });
 
-    const mailtoLink = `mailto:sunbridgeconsulting18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoLink;
-
-    toast({
-      title: 'Opening Email Client',
-      description: 'Please review and send the drafted email to complete your request.',
-    });
-
-    form.reset();
+      form.reset();
+    } catch (error) {
+      console.error('Submission error:', error);
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again or contact us directly.",
+        variant: "destructive",
+      });
+    }
   }
 
   return (

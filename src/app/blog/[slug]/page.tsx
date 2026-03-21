@@ -140,10 +140,10 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {post.slug === 'take-power-into-your-hands-delta-state-electricity' && (
-            <div className="flex flex-col items-center justify-center p-12 bg-secondary/30 rounded-3xl border border-border/50 text-center space-y-8 shadow-inner">
+            <div className="flex flex-col items-center justify-center p-6 md:p-12 bg-secondary/30 rounded-3xl border border-border/50 text-center space-y-8 shadow-inner">
                <div className="space-y-4">
-                  <h3 className="text-3xl font-black uppercase tracking-tight text-primary leading-tight">Ready to Take Power into Your Hands?</h3>
-                  <p className="text-muted-foreground text-lg max-w-md mx-auto leading-relaxed">
+                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-primary leading-tight">Ready to Take Power into Your Hands?</h3>
+                  <p className="text-muted-foreground text-base md:text-lg max-w-md mx-auto leading-relaxed">
                      Get the comprehensive community power roadmap and case study delivered to your inbox now.
                   </p>
                </div>
