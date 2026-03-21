@@ -28,57 +28,57 @@ export function DownloadBriefForm() {
   const [isSuccess, setIsSuccess] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Collect form data
     const formData = new FormData(e.currentTarget);
-    const data = {
-      fullName: formData.get('fullName'),
-      whatsapp: formData.get('whatsapp'),
-      gender: formData.get('gender'),
-      location: formData.get('location'),
-      profession: formData.get('profession'),
-      ageBracket: formData.get('ageBracket'),
-    };
+    const fullName   = formData.get('fullName') as string;
+    const whatsapp   = formData.get('whatsapp') as string;
+    const gender     = formData.get('gender') as string;
+    const location   = formData.get('location') as string;
+    const profession = formData.get('profession') as string;
+    const ageBracket = formData.get('ageBracket') as string;
 
-    // Send data to our API
-    try {
-      const response = await fetch('/api/contact/brief', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+    // Build the email body
+    const subject = encodeURIComponent(`New Brief Download — ${fullName}`);
+    const body = encodeURIComponent(
+`New Brief Download Request
 
-      if (!response.ok) throw new Error('Failed to send message');
-      
-      // Trigger the file download immediately
+Full Name:      ${fullName}
+WhatsApp:       ${whatsapp}
+Gender:         ${gender}
+Location:       ${location}
+Profession:     ${profession}
+Age Bracket:    ${ageBracket}
+
+---
+Sent from the Sunbridge Consulting website.`
+    );
+
+    // Open email client pre-filled with the data
+    window.location.href = `mailto:info@sunbridgeconsulting.com.ng?subject=${subject}&body=${body}`;
+
+    // Trigger the file download immediately
+    setTimeout(() => {
       const downloadUrl = "https://drive.google.com/uc?export=download&id=1vNKU0eKbE96z96Djjt_V_S_q5kaR_YmJ";
       window.open(downloadUrl, '_blank');
-      
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      
-      toast({
-        title: "Download Started!",
-        description: "Your brief is downloading. We'll be in touch!",
-      });
+    }, 500);
 
-      // Close after a short delay
-      setTimeout(() => {
-         setIsOpen(false);
-         setIsSuccess(false);
-      }, 4000);
-    } catch (error) {
-      console.error('Submission error:', error);
-      setIsSubmitting(false);
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again or contact us directly.",
-        variant: "destructive",
-      });
-    }
+    setIsSubmitting(false);
+    setIsSuccess(true);
+
+    toast({
+      title: "Download Started!",
+      description: "Your brief is downloading. We'll be in touch!",
+    });
+
+    // Close after a short delay
+    setTimeout(() => {
+      setIsOpen(false);
+      setIsSuccess(false);
+    }, 4000);
   };
 
   return (
