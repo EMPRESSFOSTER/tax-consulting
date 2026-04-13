@@ -41,6 +41,7 @@ export function ContactForm() {
 
   const { isSubmitting } = form.formState;
 
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     // Send data to our API
     try {
       const response = await fetch('/api/contact', {
