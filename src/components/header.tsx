@@ -29,7 +29,12 @@ const navLinks = [
     ] 
   },
   { href: '/industries', label: 'Industries' },
-  { href: '/blog', label: 'Blog' },
+  { 
+    label: 'Blog', 
+    subLinks: [
+      { href: '/blog', label: 'Insights Blog' }
+    ] 
+  },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -39,8 +44,10 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 md:h-32 max-w-7xl items-center justify-between px-4">
-        <Logo />
+      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:px-4 md:h-24 lg:h-32">
+        <div className="flex min-w-0 items-center">
+          <Logo />
+        </div>
 
         <NavigationMenu className="hidden md:flex">
           <NavigationMenuList>
@@ -80,29 +87,31 @@ const Header = () => {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-4">
-            <Button asChild className="hidden md:flex bg-primary hover:bg-primary/90">
+        <div className="flex items-center gap-2 sm:gap-4">
+            <Button asChild className="hidden bg-primary hover:bg-primary/90 md:flex">
                 <Link href="/contact">Book a Consultation</Link>
             </Button>
 
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
                 <SheetTrigger asChild className="md:hidden">
-                    <Button variant="outline" size="icon">
-                        <Menu className="h-6 w-6" />
+                    <Button variant="outline" size="icon" className="h-10 w-10 shrink-0">
+                        <Menu className="h-5 w-5" />
                         <span className="sr-only">Open navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-[80vw]">
+                <SheetContent side="left" className="w-[85vw] max-w-[320px] overflow-y-auto p-0">
                     <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
-                    <div className="flex flex-col h-full">
-                        <div className="flex items-center justify-between p-4 border-b">
-                            <Logo />
-                             <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
-                                <X className="h-6 w-6" />
+                    <div className="flex h-full flex-col">
+                        <div className="flex items-center justify-between border-b p-4">
+                            <div className="min-w-0">
+                              <Logo />
+                            </div>
+                             <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)} className="shrink-0">
+                                <X className="h-5 w-5" />
                                 <span className="sr-only">Close menu</span>
                             </Button>
                         </div>
-                        <nav className="flex-1 flex flex-col gap-2 p-4">
+                        <nav className="flex flex-1 flex-col gap-2 overflow-y-auto p-4">
                             {navLinks.map((link) => (
                               <div key={link.label}>
                                 {link.subLinks ? (
@@ -137,7 +146,7 @@ const Header = () => {
                               </div>
                             ))}
                         </nav>
-                        <div className="p-4 border-t">
+                        <div className="border-t p-4">
                             <Button asChild className="w-full bg-primary hover:bg-primary/90" onClick={() => setIsMobileMenuOpen(false)}>
                                 <Link href="/contact">Book a Consultation</Link>
                             </Button>

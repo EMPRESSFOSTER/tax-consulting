@@ -1,50 +1,59 @@
+'use client';
 
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
-import { notFound } from 'next/navigation';
-import { blogPosts } from '@/lib/blog-data';
+import { ArrowLeft, Calendar, User, Clock, FileText } from 'lucide-react';
+import { getPostBySlug } from '@/lib/blog-store';
+import { BlogPost } from '@/lib/blog-data';
 import { DownloadBriefForm } from '@/components/DownloadBriefForm';
 
-// Force dynamic rendering if static params miss something
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  try {
-    return blogPosts.map((post) => ({
-      slug: post.slug,
-    }));
-  } catch (error) {
-    console.error('Error generating static params:', error);
-    return [];
-  }
-}
-
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
-  console.log('Resolving blog post path for slug:', slug);
+export default function BlogPostPage() {
+  const params = useParams();
+  const slug = params?.slug as string;
+  const decodedSlug = slug ? decodeURIComponent(slug) : '';
   
-  if (!slug) {
-     console.error('No slug provided');
-     notFound();
-  }
+  const [post, setPost] = useState<BlogPost | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const decodedSlug = decodeURIComponent(slug);
-  const post = blogPosts.find((p) => p.slug === decodedSlug);
-  
-  console.log('Found post title:', post?.title);
+  useEffect(() => {
+    if (decodedSlug) {
+      const foundPost = getPostBySlug(decodedSlug);
+      setPost(foundPost || null);
+      setLoading(false);
+    }
+  }, [decodedSlug]);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col min-h-screen items-center justify-center bg-background">
+        <div className="space-y-6 text-center max-w-md px-4">
+          <div className="h-12 w-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-muted-foreground text-sm uppercase tracking-widest font-semibold animate-pulse">Loading Insight...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!post) {
-    console.error(`Post not found for slug: ${slug} (decoded: ${decodedSlug})`);
-    // List available slugs to help debug
-    console.log('Available slugs:', blogPosts.map(p => p.slug));
-    notFound();
+    return (
+      <div className="flex flex-col min-h-screen items-center justify-center text-center p-4 bg-background">
+        <div className="max-w-md space-y-6">
+          <div className="h-20 w-20 bg-secondary/30 rounded-3xl flex items-center justify-center text-muted-foreground mx-auto">
+            <FileText className="h-10 w-10 text-primary" />
+          </div>
+          <h2 className="font-headline text-3xl font-bold uppercase tracking-tight">Article Not Found</h2>
+          <p className="text-muted-foreground text-base leading-relaxed">
+            The article you are looking for does not exist or has been removed. Check back later or explore other insights.
+          </p>
+          <Button asChild className="bg-primary hover:bg-primary/90 font-bold uppercase tracking-wider text-xs">
+            <Link href="/blog">Back to Insights</Link>
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -154,12 +163,12 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-20 pt-10 border-t border-border/50">
              <div className="flex flex-col md:flex-row items-start md:items-center gap-6 bg-secondary/20 p-8 rounded-2xl">
                 <div className="h-20 w-20 bg-primary rounded-2xl rotate-3 flex items-center justify-center text-white text-3xl font-black shadow-lg">
-                   DA
+                   {post.author ? post.author.slice(0, 2).toUpperCase() : 'DA'}
                 </div>
                 <div className="flex-1">
                    <h4 className="font-headline text-2xl font-bold uppercase tracking-tight mb-1">{post.author}</h4>
                    <p className="text-muted-foreground text-base leading-relaxed">
-                     Principal Consultant at Sunbridge Consulting. Daniel is a development practitioner and accountant dedicated to MSME growth and financial resilience in Africa.
+                     Principal Consultant at Sunbridge Consulting. {post.author} is a development practitioner and accountant dedicated to MSME growth and financial resilience in Africa.
                    </p>
                 </div>
              </div>

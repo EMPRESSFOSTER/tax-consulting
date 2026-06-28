@@ -1,16 +1,41 @@
 
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { blogPosts } from '@/lib/blog-data';
+import { BlogPost } from '@/lib/blog-data';
+import { getAllPosts } from '@/lib/blog-store';
 
 const blogHeroImage = PlaceHolderImages.find((img) => img.id === 'blog-hero');
 
 export default function BlogPage() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [mounted, setMounted] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  useEffect(() => {
+    setPosts(getAllPosts());
+    setMounted(true);
+  }, []);
+
+  const categories = ['All', ...Array.from(new Set(posts.map((p) => p.category)))];
+
+  const filteredPosts = posts.filter((post) => {
+    const matchesSearch =
+      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.category.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <div className="flex flex-col">
        <section className="relative h-[40vh] w-full flex items-center justify-center text-center text-white">
@@ -31,45 +56,98 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.map((post) => (
-              <Card key={post.slug} className="flex flex-col border-none shadow-lg hover:shadow-xl transition-shadow duration-300 bg-secondary/30">
-                 {post.image && (
-                  <div className="overflow-hidden rounded-t-lg relative h-48">
-                     <Link href={`/blog/${post.slug}`}>
-                      <Image
-                        src={post.image.imageUrl}
-                        alt={post.image.description}
-                        fill
-                        className="object-cover hover:scale-105 transition-transform duration-500"
-                        data-ai-hint={post.image.imageHint}
-                      />
-                    </Link>
-                  </div>
-                )}
-                <CardHeader className="space-y-2">
-                    <Badge className="w-fit bg-primary hover:bg-primary/90 text-white uppercase text-[10px] tracking-widest">{post.category}</Badge>
-                    <CardTitle className="font-headline text-xl pt-1 leading-tight">{post.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription className="line-clamp-3 text-muted-foreground">{post.excerpt}</CardDescription>
-                </CardContent>
-                <CardFooter className="flex justify-between items-center border-t py-4 mt-2">
-                    <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-                        <p className="text-primary">{post.author}</p>
-                        <p>{post.date}</p>
-                    </div>
-                     <Button asChild variant="link" className="p-0 font-bold text-primary group">
-                        <Link href={`/blog/${post.slug}`} className="flex items-center">
-                          READ MORE <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                    </Button>
-                </CardFooter>
-              </Card>
-            ))}
+      <section className="py-12 bg-background">
+        <div className="container mx-auto px-4 max-w-7xl">
+          {/* Search & Filter Controls */}
+          <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-12 bg-secondary/10 p-6 rounded-2xl border border-border/50">
+            <div className="relative w-full md:max-w-md">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search articles by title, excerpt..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 pr-4 py-2.5 w-full bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
+              />
+            </div>
+            
+            <div className="flex flex-wrap gap-2 w-full md:w-auto justify-start md:justify-end">
+              {mounted && categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+                    selectedCategory === category
+                      ? 'bg-primary text-white shadow-md'
+                      : 'bg-secondary/40 text-muted-foreground hover:bg-secondary/80'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {!mounted ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="h-96 rounded-2xl bg-secondary/20 animate-pulse" />
+              ))}
+            </div>
+          ) : filteredPosts.length === 0 ? (
+            <div className="text-center py-20 bg-secondary/10 rounded-2xl border border-dashed border-border/80">
+              <p className="text-muted-foreground text-lg">No articles found matching your criteria.</p>
+              <Button 
+                variant="link" 
+                onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }} 
+                className="text-primary font-bold mt-2"
+              >
+                Clear filters
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredPosts.map((post) => (
+                <Card key={post.slug} className="flex flex-col border border-border/30 shadow-lg hover:shadow-xl transition-all duration-300 bg-secondary/10 rounded-2xl overflow-hidden group">
+                   {post.image && (
+                    <div className="overflow-hidden relative h-48">
+                       <Link href={`/blog/${post.slug}`}>
+                        <Image
+                          src={post.image.imageUrl}
+                          alt={post.image.description}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          unoptimized
+                        />
+                      </Link>
+                    </div>
+                  )}
+                  <CardHeader className="space-y-2 pt-6">
+                      <Badge className="w-fit bg-primary hover:bg-primary/95 text-white uppercase text-[10px] tracking-widest px-2.5 py-0.5 rounded-full">{post.category}</Badge>
+                      <CardTitle className="font-headline text-xl pt-1 leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                        <Link href={`/blog/${post.slug}`}>
+                          {post.title}
+                        </Link>
+                      </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow pb-6">
+                    <CardDescription className="line-clamp-3 text-muted-foreground text-sm leading-relaxed">{post.excerpt}</CardDescription>
+                  </CardContent>
+                  <CardFooter className="flex justify-between items-center border-t border-border/50 py-4 px-6 bg-secondary/5 mt-auto">
+                      <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+                          <p className="text-primary font-bold">{post.author}</p>
+                          <p className="text-[10px] mt-0.5">{post.date}</p>
+                      </div>
+                       <Button asChild variant="link" className="p-0 font-bold text-primary group-hover:text-primary/80">
+                          <Link href={`/blog/${post.slug}`} className="flex items-center text-xs tracking-wider uppercase font-black">
+                            READ MORE <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                      </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
