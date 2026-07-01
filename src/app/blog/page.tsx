@@ -21,13 +21,34 @@ export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
-    setPosts(getAllPosts());
+    const loadPosts = () => {
+      setPosts(getAllPosts());
+    };
+
+    loadPosts();
     setMounted(true);
+
+    const handleStorageChange = () => loadPosts();
+    const handleBlogPostsUpdated = () => loadPosts();
+
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('blog-posts-updated', handleBlogPostsUpdated);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('blog-posts-updated', handleBlogPostsUpdated);
+    };
   }, []);
 
   const categories = ['All', ...Array.from(new Set(posts.map((p) => p.category)))];
 
-  const filteredPosts = posts.filter((post) => {
+  const sortedPosts = [...posts].sort((a, b) => {
+    const dateA = new Date(a.date).getTime();
+    const dateB = new Date(b.date).getTime();
+    return dateB - dateA;
+  });
+
+  const filteredPosts = sortedPosts.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -35,6 +56,9 @@ export default function BlogPage() {
     const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
+
+  const latestPost = filteredPosts[0] ?? null;
+  const remainingPosts = latestPost ? filteredPosts.filter((post) => post.slug !== latestPost.slug) : filteredPosts;
 
   return (
     <div className="flex flex-col">
@@ -106,47 +130,98 @@ export default function BlogPage() {
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post) => (
-                <Card key={post.slug} className="flex flex-col border border-border/30 shadow-lg hover:shadow-xl transition-all duration-300 bg-secondary/10 rounded-2xl overflow-hidden group">
-                   {post.image && (
-                    <div className="overflow-hidden relative h-48">
-                       <Link href={`/blog/${post.slug}`}>
-                        <Image
-                          src={post.image.imageUrl}
-                          alt={post.image.description}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          unoptimized
-                        />
-                      </Link>
-                    </div>
-                  )}
-                  <CardHeader className="space-y-2 pt-6">
-                      <Badge className="w-fit bg-primary hover:bg-primary/95 text-white uppercase text-[10px] tracking-widest px-2.5 py-0.5 rounded-full">{post.category}</Badge>
-                      <CardTitle className="font-headline text-xl pt-1 leading-tight group-hover:text-primary transition-colors line-clamp-2">
-                        <Link href={`/blog/${post.slug}`}>
-                          {post.title}
-                        </Link>
-                      </CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow pb-6">
-                    <CardDescription className="line-clamp-3 text-muted-foreground text-sm leading-relaxed">{post.excerpt}</CardDescription>
-                  </CardContent>
-                  <CardFooter className="flex justify-between items-center border-t border-border/50 py-4 px-6 bg-secondary/5 mt-auto">
-                      <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-                          <p className="text-primary font-bold">{post.author}</p>
-                          <p className="text-[10px] mt-0.5">{post.date}</p>
+            <>
+              {latestPost && (
+                <div className="mb-8 md:hidden">
+                  <Link href={`/blog/${latestPost.slug}`}>
+                    <div className="overflow-hidden rounded-3xl border border-border/50 bg-secondary/10 shadow-lg">
+                      {latestPost.image && (
+                        <div className="relative h-56 w-full">
+                          {latestPost.image.imageUrl.startsWith('data:image') ? (
+                            <img
+                              src={latestPost.image.imageUrl}
+                              alt={latestPost.image.description}
+                              className="absolute inset-0 h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Image
+                              src={latestPost.image.imageUrl}
+                              alt={latestPost.image.description}
+                              fill
+                              sizes="100vw"
+                              className="object-cover"
+                              unoptimized
+                            />
+                          )}
+                        </div>
+                      )}
+                      <div className="p-5">
+                        <Badge className="w-fit bg-primary hover:bg-primary/95 text-white uppercase text-[10px] tracking-widest px-2.5 py-0.5 rounded-full">
+                          {latestPost.category}
+                        </Badge>
+                        <h2 className="font-headline text-2xl font-bold mt-3 leading-tight">
+                          {latestPost.title}
+                        </h2>
+                        <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                          {latestPost.excerpt}
+                        </p>
                       </div>
-                       <Button asChild variant="link" className="p-0 font-bold text-primary group-hover:text-primary/80">
-                          <Link href={`/blog/${post.slug}`} className="flex items-center text-xs tracking-wider uppercase font-black">
-                            READ MORE <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {remainingPosts.map((post) => (
+                  <Card key={post.slug} className="flex flex-col border border-border/30 shadow-lg hover:shadow-xl transition-all duration-300 bg-secondary/10 rounded-2xl overflow-hidden group">
+                     {post.image && (
+                      <div className="overflow-hidden relative h-48">
+                         <Link href={`/blog/${post.slug}`}>
+                          {post.image.imageUrl.startsWith('data:image') ? (
+                            <img
+                              src={post.image.imageUrl}
+                              alt={post.image.description}
+                              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          ) : (
+                            <Image
+                              src={post.image.imageUrl}
+                              alt={post.image.description}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              unoptimized
+                            />
+                          )}
+                        </Link>
+                      </div>
+                    )}
+                    <CardHeader className="space-y-2 pt-6">
+                        <Badge className="w-fit bg-primary hover:bg-primary/95 text-white uppercase text-[10px] tracking-widest px-2.5 py-0.5 rounded-full">{post.category}</Badge>
+                        <CardTitle className="font-headline text-xl pt-1 leading-tight group-hover:text-primary transition-colors line-clamp-2">
+                          <Link href={`/blog/${post.slug}`}>
+                            {post.title}
                           </Link>
-                      </Button>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow pb-6">
+                      <CardDescription className="line-clamp-3 text-muted-foreground text-sm leading-relaxed">{post.excerpt}</CardDescription>
+                    </CardContent>
+                    <CardFooter className="flex justify-between items-center border-t border-border/50 py-4 px-6 bg-secondary/5 mt-auto">
+                        <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+                            <p className="text-primary font-bold">{post.author}</p>
+                            <p className="text-[10px] mt-0.5">{post.date}</p>
+                        </div>
+                         <Button asChild variant="link" className="p-0 font-bold text-primary group-hover:text-primary/80">
+                            <Link href={`/blog/${post.slug}`} className="flex items-center text-xs tracking-wider uppercase font-black">
+                              READ MORE <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                        </Button>
+                    </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </section>

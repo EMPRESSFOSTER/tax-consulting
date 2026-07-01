@@ -54,13 +54,28 @@ export default function AdminDashboard() {
 
   // Load Posts on Mount
   useEffect(() => {
-    setPosts(getAllPosts());
+    const refreshFromStore = () => {
+      setPosts(getAllPosts());
+    };
+
+    refreshFromStore();
     setMounted(true);
     
     // Set default date to today
     const today = new Date();
     const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
     setDate(today.toLocaleDateString('en-US', options));
+
+    const handleStorageChange = () => refreshFromStore();
+    const handleBlogPostsUpdated = () => refreshFromStore();
+
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('blog-posts-updated', handleBlogPostsUpdated);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('blog-posts-updated', handleBlogPostsUpdated);
+    };
   }, []);
 
   // Update post list helper
@@ -591,20 +606,29 @@ Ensure you obtain operational licenses if you work in regulated sectors (SCUML f
                 {filteredPosts.map((post) => (
                   <div 
                     key={post.slug} 
-                    className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between bg-slate-900/40 hover:bg-slate-900/80 border border-slate-900 hover:border-slate-800 p-5 rounded-2xl gap-6 transition-all duration-300 group"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-slate-900/40 hover:bg-slate-900/80 border border-slate-900 hover:border-slate-800 p-5 rounded-2xl gap-4 sm:gap-6 transition-all duration-300 group"
                   >
                     
                     {/* Left: Thumbnail & Metadata */}
-                    <div className="flex items-center gap-5 flex-1 min-w-0">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 flex-1 min-w-0 w-full">
                       {post.image ? (
                         <div className="relative h-20 w-32 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex-shrink-0">
-                          <Image
-                            src={post.image.imageUrl}
-                            alt={post.image.description}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            unoptimized
-                          />
+                          {post.image.imageUrl.startsWith('data:image') ? (
+                            <img
+                              src={post.image.imageUrl}
+                              alt={post.image.description}
+                              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          ) : (
+                            <Image
+                              src={post.image.imageUrl}
+                              alt={post.image.description}
+                              fill
+                              sizes="(max-width: 640px) 128px, 128px"
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              unoptimized
+                            />
+                          )}
                         </div>
                       ) : (
                         <div className="h-20 w-32 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center flex-shrink-0 text-slate-600">
@@ -632,7 +656,7 @@ Ensure you obtain operational licenses if you work in regulated sectors (SCUML f
                     </div>
 
                     {/* Middle: Author badge */}
-                    <div className="flex items-center gap-2 lg:justify-center">
+                    <div className="flex items-center gap-2 justify-start sm:justify-center w-full sm:w-auto">
                       <div className="h-8 w-8 rounded-lg bg-primary/20 text-primary text-[10px] font-black flex items-center justify-center">
                         {post.author.slice(0, 2).toUpperCase()}
                       </div>
@@ -642,7 +666,7 @@ Ensure you obtain operational licenses if you work in regulated sectors (SCUML f
                     </div>
 
                     {/* Right: Actions */}
-                    <div className="flex items-center gap-2 justify-end">
+                    <div className="flex items-center gap-2 justify-end w-full sm:w-auto mt-2 sm:mt-0">
                       <Button
                         asChild
                         variant="ghost"

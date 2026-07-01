@@ -19,11 +19,25 @@ export default function BlogPostPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (decodedSlug) {
-      const foundPost = getPostBySlug(decodedSlug);
-      setPost(foundPost || null);
-      setLoading(false);
-    }
+    const loadPost = () => {
+      if (decodedSlug) {
+        const foundPost = getPostBySlug(decodedSlug);
+        setPost(foundPost || null);
+        setLoading(false);
+      }
+    };
+
+    loadPost();
+
+    const handleBlogPostsUpdated = () => {
+      loadPost();
+    };
+
+    window.addEventListener('blog-posts-updated', handleBlogPostsUpdated);
+
+    return () => {
+      window.removeEventListener('blog-posts-updated', handleBlogPostsUpdated);
+    };
   }, [decodedSlug]);
 
   if (loading) {
@@ -60,14 +74,23 @@ export default function BlogPostPage() {
     <div className="flex flex-col min-h-screen">
       <section className="relative h-[60vh] w-full flex items-center justify-center text-center text-white">
         {post.image && (
-          <Image
-            src={post.image.imageUrl}
-            alt={post.image.description}
-            fill
-            className="object-cover"
-            priority
-            unoptimized
-          />
+          post.image.imageUrl.startsWith('data:image') ? (
+            <img
+              src={post.image.imageUrl}
+              alt={post.image.description}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={post.image.imageUrl}
+              alt={post.image.description}
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+              unoptimized
+            />
+          )
         )}
         <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
         <div className="relative z-10 px-4 max-w-4xl mx-auto">

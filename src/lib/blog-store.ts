@@ -17,6 +17,7 @@ export function saveStoredPosts(posts: BlogPost[]) {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(posts));
+    window.dispatchEvent(new CustomEvent('blog-posts-updated'));
   } catch (e) {
     console.error('Error saving to localStorage', e);
   }
@@ -111,6 +112,7 @@ export function saveDeletedSlugs(slugs: string[]) {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(DELETED_SLUGS_KEY, JSON.stringify(slugs));
+    window.dispatchEvent(new CustomEvent('blog-posts-updated'));
   } catch (e) {
     console.error('Error saving deleted slugs', e);
   }
