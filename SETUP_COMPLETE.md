@@ -3,31 +3,37 @@
 ## What's Been Built
 
 ### 1. **Login Page** (`src/app/auth/login/page.tsx`)
+
 - Clean, modern login interface
 - Default credentials: `admin` / `admin123`
 - Styled with Tailwind CSS and shadcn/ui components
 - Error handling and loading states
 
 ### 2. **API Endpoints**
+
 - `POST /api/auth/login` - Authenticate user and set JWT cookie
 - `POST /api/auth/logout` - Clear authentication cookie
 
 ### 3. **Authentication System** (`src/lib/auth.ts`)
+
 - JWT token creation using `jose`
 - HTTP-only secure cookies for session management
 - Token verification and validation
 - User authentication against JSON database
 
 ### 4. **Route Protection** (`middleware.ts`)
+
 - Automatically redirects unauthenticated users to login
 - Protects `/admin` route
 - Redirects logged-in users away from login page
 
 ### 5. **Admin Dashboard Updates** (`src/app/admin/page.tsx`)
+
 - Added logout button to header
 - Logout handler that clears session and redirects to login
 
 ### 6. **Simple Database** (`data/users.json`)
+
 - JSON file with user credentials
 - Easy to add/remove users
 - Default admin account included
@@ -50,7 +56,8 @@ npm run dev
 
 ## File Structure Created
 
-```
+```bash
+
 c:\Users\grace\projects\tax-consulting\
 ├── data/
 │   └── users.json                    ← Simple user database
@@ -78,16 +85,19 @@ c:\Users\grace\projects\tax-consulting\
 ## Key Features
 
 ✨ **Simple & Lightweight**
+
 - No external auth services needed
 - JSON-based database (easy to migrate later)
 - Minimal dependencies
 
 🔐 **Secure**
+
 - HTTP-only cookies (XSS protection)
 - JWT tokens with expiration
 - Automatic route protection
 
 🎨 **Modern UI**
+
 - Dark theme matching your site
 - Responsive design
 - Built with shadcn/ui components
@@ -95,6 +105,7 @@ c:\Users\grace\projects\tax-consulting\
 ## Next Steps (Optional Improvements)
 
 1. **Hash Passwords** - Use bcryptjs for password hashing
+
    ```bash
    npm install bcryptjs
    ```
@@ -111,7 +122,7 @@ c:\Users\grace\projects\tax-consulting\
 
 ## Testing
 
-1. Go to: http://localhost:9002/auth/login
+1. Go to: <http://localhost:9002/auth/login>
 2. Enter: `admin` / `admin123`
 3. You should be redirected to `/admin` (blog dashboard)
 4. Click "Logout" button to test logout functionality
@@ -120,8 +131,9 @@ c:\Users\grace\projects\tax-consulting\
 ## Credentials
 
 **Admin User:**
-- Username: `admin`
-- Password: `admin123`
+
+- Username: `daniel`
+- Password: `daniel123`
 
 To add more users, edit `data/users.json` and add new objects to the array.
 
