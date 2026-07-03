@@ -3,11 +3,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { 
   Search, Plus, Edit, Trash2, Eye, FileText, Check, 
   Image as ImageIcon, Upload, Link as LinkIcon, Sparkles, 
   Bold, Italic, Heading2, List, Quote, Code, Calendar, 
-  User, LayoutDashboard, ChevronRight, X, ArrowLeft
+  User, LayoutDashboard, ChevronRight, X, ArrowLeft, LogOut
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +21,8 @@ import {
 } from '@/lib/blog-store';
 
 export default function AdminDashboard() {
+  const router = useRouter();
+  
   // Navigation & States
   const [activeTab, setActiveTab] = useState<'dashboard' | 'editor'>('dashboard');
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -48,6 +51,21 @@ export default function AdminDashboard() {
 
   // Delete Confirm Dialog
   const [slugToDelete, setSlugToDelete] = useState<string | null>(null);
+  
+  // Handle logout
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      router.push('/auth/login');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to logout',
+        variant: 'destructive',
+      });
+    }
+  };
 
   // Markdown editor textarea ref
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -483,6 +501,15 @@ Ensure you obtain operational licenses if you work in regulated sectors (SCUML f
             >
               <Plus className="h-4 w-4 mr-2" />
               New Article
+            </Button>
+
+            <Button
+              onClick={handleLogout}
+              variant="destructive"
+              className="bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-xs py-5 px-6 rounded-xl shadow-lg hover:shadow-red-600/20 transition-all duration-300"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Logout
             </Button>
           </div>
         </div>
