@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar, User, Clock, FileText } from 'lucide-react';
+import { ArrowLeft, Calendar, User, Clock, FileText, Download } from 'lucide-react';
 import { getPostBySlug } from '@/lib/blog-store';
 import { BlogPost } from '@/lib/blog-data';
 import { DownloadBriefForm } from '@/components/DownloadBriefForm';
@@ -180,6 +180,31 @@ export default function BlogPostPage() {
                   </p>
                </div>
                <DownloadBriefForm />
+            </div>
+          )}
+
+          {post.downloadUrl && (
+            <div className="my-12 flex flex-col sm:flex-row items-center gap-6 p-6 sm:p-10 bg-primary/5 border border-primary/20 rounded-3xl shadow-lg">
+              <div className="flex-shrink-0 h-16 w-16 sm:h-20 sm:w-20 bg-primary/10 rounded-2xl flex items-center justify-center">
+                <FileText className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
+              </div>
+              <div className="flex-1 text-center sm:text-left">
+                <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Free Download</p>
+                <h3 className="font-headline text-xl sm:text-2xl font-black text-foreground leading-tight mb-1">
+                  Business Compliance Checklist
+                </h3>
+                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                  Assess your compliance status across business registration, tax, financial records, statutory filings &amp; governance.
+                </p>
+              </div>
+              <a
+                href={post.downloadUrl}
+                download
+                className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs sm:text-sm rounded-xl shadow-xl transition-all hover:scale-105 active:scale-95"
+              >
+                <Download className="h-4 w-4 sm:h-5 sm:w-5" />
+                Download PDF
+              </a>
             </div>
           )}
 

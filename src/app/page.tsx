@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Briefcase, Rocket, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, Briefcase, Rocket, Scale, ShieldCheck, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -213,7 +213,14 @@ export default function Home() {
                   </div>
                 )}
                 <CardHeader>
-                    <Badge variant="secondary" className="w-fit">{post.category}</Badge>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="secondary" className="w-fit">{post.category}</Badge>
+                      {post.downloadUrl && (
+                        <Badge className="w-fit bg-accent hover:bg-accent/90 text-accent-foreground text-[10px] tracking-widest px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                          <Download className="h-2.5 w-2.5" /> PDF
+                        </Badge>
+                      )}
+                    </div>
                     <CardTitle className="font-headline text-xl pt-2">{post.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
