@@ -32,11 +32,11 @@ export default function ContactPage() {
                         </div>
                         <div className="flex items-center gap-4">
                             <Mail className="h-6 w-6 text-primary" />
-                            <span className="text-lg">hello@sunbridge.consulting</span>
+                            <span className="text-lg">info@sunbridgeconsulting.com.ng</span>
                         </div>
                          <div className="flex items-start gap-4">
                             <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                            <span className="text-lg">3 Facon Club Road, By Koka Junction, Asaba, Delta state</span>
+                            <span className="text-lg">Plot 76, Spine Layout, Opposite PDP Secretariat, off Okpanam Rd, Asaba Delta State</span>
                         </div>
                     </div>
                      <div>
